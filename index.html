@@ -11,7 +11,7 @@
 :root{
   --bg:#0e1016;--surface:#161922;--surface2:#1c2030;--line:#262b3a;
   --text:#e8ebf3;--muted:#8a92a6;--accent:#8b7cf6;
-  --chem:#f472b6;--math:#60a5fa;--bio:#4ade80;--phys:#fb923c;--review:#8a92a6;
+  --chem:#f472b6;--math:#60a5fa;--bio:#4ade80;--phys:#fb923c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg)}
@@ -67,6 +67,7 @@ textarea{resize:vertical}
 .topic{flex:1;min-width:90px;font-size:13px}
 .star{background:none;border:none;color:#4a5064;font-size:18px;cursor:pointer;padding:0 2px;line-height:1;flex-shrink:0}
 .star.on{color:#ffd166}
+.rest{padding:12px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 
 .panel{display:none;margin:8px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;flex-direction:column;gap:10px}
 .panel.open{display:flex}
@@ -135,13 +136,10 @@ const SUBJECTS = {
   bio:{name:'Biology',c:'var(--bio)',icon:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>'},
   phys:{name:'Physics',c:'var(--phys)',icon:'<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>'}
 };
-// Day 1 to Day 7 of the plan
-const G12_PLAN = ['chem','math','bio','phys','chem','math','bio'];
-const G9_PLAN  = ['phys','chem','bio','math','phys','chem','review'];
-const G9_INFO = {
-  phys:SUBJECTS.phys, chem:SUBJECTS.chem, bio:SUBJECTS.bio, math:SUBJECTS.math,
-  review:{name:'Review / catch-up', c:'var(--review)', icon:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>'}
-};
+// Timetable from the handwritten plan. null = rest day (Sunday).
+const G12_PLAN = ['math','phys','bio','chem','math','phys',null];
+const G9_PLAN  = ['math','phys','chem','bio','chem','phys',null];
+const G9_TOTAL = G9_PLAN.filter(Boolean).length;
 const KEYS = Object.keys(SUBJECTS);
 const N = 7;
 const STORE = 'studyPlanner';
@@ -188,8 +186,7 @@ try{
   S = saved ? Object.assign(freshState(), JSON.parse(saved)) : freshState();
 }catch(e){ S = freshState(); }
 
-// One-time clean start: clear all progress and begin the week today.
-// Exam date, goal, exam notes and reminder times are kept.
+// One-time clean start (already done on your device; kept so it never repeats)
 if(!S.cleanStartV2){
   S.start = todayISO();
   S.weekly = {chem:'',math:'',bio:'',phys:''};
@@ -221,7 +218,7 @@ function diffFromStart(){
   const s = new Date(S.start+'T00:00');
   return Math.round((t - s) / 86400000);
 }
-function g9Count(){ return S.days.filter(d=>d.g9.done).length; }
+function g9Done(){ return S.days.filter((d,i)=>G9_PLAN[i] && d.g9.done).length; }
 function examText(){
   if(!S.exam) return 'Set your exam date to start the countdown';
   const diff = Math.ceil((new Date(S.exam+'T00:00') - new Date(todayISO()+'T00:00')) / 86400000);
@@ -250,7 +247,7 @@ function summaryHTML(todayIdx){
   <div class="summary">
     <div><div class="k">Today</div><div class="v">${fmtLong(todayISO())}${note}</div></div>
     <div><div class="k">Exam</div><div class="v">${examText()}</div></div>
-    <div><div class="k">Grade 9 this week</div><div class="v">${g9Count()} / ${N} sessions done</div></div>
+    <div><div class="k">Grade 9 this week</div><div class="v">${g9Done()} / ${G9_TOTAL} sessions done</div></div>
   </div>`;
 }
 
@@ -298,7 +295,7 @@ function setupHTML(){
 function sessRow(i, k){
   const e = S.days[i][k];
   const isG9 = k === 'g9';
-  const info = isG9 ? G9_INFO[G9_PLAN[i]] : SUBJECTS[G12_PLAN[i]];
+  const info = SUBJECTS[isG9 ? G9_PLAN[i] : G12_PLAN[i]];
   return `
   <div class="sess">
     <button class="check ${e.done?'done':''}" style="--c:${info.c}" data-done="${k}" data-di="${i}" aria-label="Mark ${esc(info.name)} done" ${dis()}>${e.done?'✓':''}</button>
@@ -312,22 +309,25 @@ function sessRow(i, k){
 function dayBlock(i, diff, todayIdx){
   const d = S.days[i];
   const date = addDays(S.start, i);
-  const n = (d.g12.done?1:0) + (d.g9.done?1:0);
-  const pct = (n / 2) * 100;
+  const hasG12 = !!G12_PLAN[i], hasG9 = !!G9_PLAN[i];
+  const parts = [hasG12 && 'g12', hasG9 && 'g9'].filter(Boolean);
+  const n = parts.filter(k=>d[k].done).length;
+  const pct = parts.length ? (n / parts.length) * 100 : 0;
   const isToday = i === todayIdx;
   const isPast = i < diff;
   const open = S.open[i] !== undefined ? S.open[i] : !isPast;
+  const body = parts.length
+    ? (hasG12 ? `<div class="grp">Grade 12</div>${sessRow(i,'g12')}` : '') +
+      (hasG9 ? `<div class="grp">Grade 9</div>${sessRow(i,'g9')}` : '')
+    : `<div class="rest">Rest day. Use it to catch up or rest.</div>`;
   return `
   <details class="day ${isToday?'today':''}" data-day="${i}" ${open?'open':''}>
     <summary>
       <div><span class="dname">${dayName(date)}</span><span class="ddate">${fmtLong(date)}</span></div>
-      <div class="meta">${isToday?'<span class="pill">Today</span>':''}<span>${n}/2</span></div>
+      <div class="meta">${isToday?'<span class="pill">Today</span>':''}<span>${parts.length ? n+'/'+parts.length : 'Rest'}</span></div>
     </summary>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="grp">Grade 12</div>
-    ${sessRow(i,'g12')}
-    <div class="grp">Grade 9</div>
-    ${sessRow(i,'g9')}
+    ${body}
   </details>`;
 }
 
@@ -473,4 +473,4 @@ if ('serviceWorker' in navigator) {
 render();
 </script>
 </body>
-</html>
+  </html>
