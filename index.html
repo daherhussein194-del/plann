@@ -23,6 +23,9 @@ body{color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,san
 .iconbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .iconbtn.on{border-color:var(--accent)}
 
+.banner{width:100%;background:var(--accent);color:#fff;border:none;border-radius:14px;padding:12px 14px;font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer;margin-bottom:12px}
+.banner small{display:block;font-weight:500;opacity:.9;margin-top:3px}
+
 .summary{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .summary .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
 .summary .v{font-size:14px;font-weight:600}
@@ -71,14 +74,14 @@ textarea{resize:vertical}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:700;cursor:pointer;font-size:13px}
 .btn.danger{color:#ff7b7b}
-.rem{display:grid;grid-template-columns:1fr 110px;align-items:center;gap:8px;font-size:13px}
+.rem{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:8px;font-size:12px}
 .savedmsg{font-size:12px;color:var(--muted);text-align:center;min-height:16px}
 .muted{color:var(--muted);font-size:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#0e1016;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
 
 @media print{
-  .panel,.iconbtn,.toast{display:none!important}
+  .panel,.iconbtn,.toast,.banner{display:none!important}
   body,html{background:#fff;color:#000}
   .summary,.setup,.day{background:#fff;color:#000;border-color:#999;box-shadow:none}
   input,textarea{color:#000;border-color:#999}
@@ -110,7 +113,7 @@ textarea{resize:vertical}
     <div class="savedmsg" id="savedMsg"></div>
 
     <h3>Week</h3>
-    <button class="btn danger" id="newWeek">Start new week (clears this week)</button>
+    <button class="btn danger" id="newWeek">Start new week from today (clears this week)</button>
 
     <h3>Daily reminders</h3>
     <button class="btn" id="notifyBtn">Turn on notifications</button>
@@ -132,57 +135,75 @@ const SUBJECTS = {
   bio:{name:'Biology',c:'var(--bio)',icon:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>'},
   phys:{name:'Physics',c:'var(--phys)',icon:'<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>'}
 };
-// Grade 9 timetable, Monday to Sunday
-const G9_PLAN = ['phys','chem','bio','math','phys','chem','review'];
+// Day 1 to Day 7 of the plan
+const G12_PLAN = ['chem','math','bio','phys','chem','math','bio'];
+const G9_PLAN  = ['phys','chem','bio','math','phys','chem','review'];
 const G9_INFO = {
   phys:SUBJECTS.phys, chem:SUBJECTS.chem, bio:SUBJECTS.bio, math:SUBJECTS.math,
   review:{name:'Review / catch-up', c:'var(--review)', icon:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>'}
 };
-// Grade 12 subjects for each day (two per day)
-const PAIRS = [['chem','math'],['bio','phys'],['chem','bio'],['math','phys'],['chem','phys'],['math','bio'],['chem','math','bio','phys']];
 const KEYS = Object.keys(SUBJECTS);
-const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const N = 7;
 const STORE = 'studyPlanner';
 
 function toISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function mondayOf(str){
-  const d = str ? new Date(str+'T00:00') : new Date(new Date().toDateString());
-  d.setDate(d.getDate() - ((d.getDay()+6)%7));
-  return toISO(d);
-}
+function todayISO(){ return toISO(new Date()); }
 function addDays(str, n){ const d = new Date(str+'T00:00'); d.setDate(d.getDate()+n); return toISO(d); }
-// Unambiguous: "Mon, Dec 7, 2026"
 function fmtLong(str){
   return new Date(str+'T00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 }
+function dayName(str){
+  return new Date(str+'T00:00').toLocaleDateString('en-US',{weekday:'long'});
+}
 function blankSession(){ return {done:false,star:false,min:'',topic:''}; }
-function blankDay(keys){
-  const o = {g9: blankSession()};
-  keys.forEach(k=>o[k]=blankSession());
-  return o;
+function blankDay(){ return {g12: blankSession(), g9: blankSession()}; }
+function normalizeDays(days){
+  return Array.from({length:N},(_,i)=>{
+    const src = (days && days[i]) || {};
+    const out = blankDay();
+    if(src.g12) out.g12 = Object.assign(blankSession(), src.g12);
+    if(src.g9) out.g9 = Object.assign(blankSession(), src.g9);
+    return out;
+  });
 }
 function freshState(){
   return {
     lock:false,
-    start:mondayOf(''), exam:'', goal:'',
+    cleanStartV2:false,
+    start:todayISO(), exam:'', goal:'',
     weekly:{chem:'',math:'',bio:'',phys:''},
     weeklyDone:{},
     examNotes:{chem:'',math:'',bio:'',phys:''},
-    days:PAIRS.map(blankDay),
+    days:normalizeDays([]),
     reminders:{},
     fired:{},
     open:{},
     setupOpen:false
   };
 }
+
 let S;
 try{
   const saved = localStorage.getItem(STORE);
   S = saved ? Object.assign(freshState(), JSON.parse(saved)) : freshState();
 }catch(e){ S = freshState(); }
-S.start = mondayOf(S.start);
-S.days = PAIRS.map((p,i)=>Object.assign(blankDay(p), (S.days && S.days[i]) || {}));
+
+// One-time clean start: clear all progress and begin the week today.
+// Exam date, goal, exam notes and reminder times are kept.
+if(!S.cleanStartV2){
+  S.start = todayISO();
+  S.weekly = {chem:'',math:'',bio:'',phys:''};
+  S.weeklyDone = {};
+  S.days = normalizeDays([]);
+  S.fired = {};
+  S.open = {};
+  S.cleanStartV2 = true;
+}
+S.start = S.start || todayISO();
+S.days = normalizeDays(S.days);
 S.open = S.open || {};
+S.reminders = S.reminders || {};
+S.fired = S.fired || {};
 
 function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); return true; }catch(e){ return false; } }
 
@@ -195,26 +216,41 @@ function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 1800);
 }
-// Days since the start of the planned week (negative = before, >6 = after)
 function diffFromStart(){
-  const t = new Date(toISO(new Date())+'T00:00');
+  const t = new Date(todayISO()+'T00:00');
   const s = new Date(S.start+'T00:00');
   return Math.round((t - s) / 86400000);
 }
-function g9Count(){ return S.days.slice(0,6).filter(d=>d.g9.done).length; }
+function g9Count(){ return S.days.filter(d=>d.g9.done).length; }
 function examText(){
   if(!S.exam) return 'Set your exam date to start the countdown';
-  const diff = Math.ceil((new Date(S.exam+'T00:00') - new Date(toISO(new Date())+'T00:00')) / 86400000);
+  const diff = Math.ceil((new Date(S.exam+'T00:00') - new Date(todayISO()+'T00:00')) / 86400000);
   return diff > 0 ? diff + ' days left' : diff === 0 ? 'Exam is today' : 'Exam has passed';
 }
 
+function resetWeek(){
+  S.start = todayISO();
+  S.weekly = {chem:'',math:'',bio:'',phys:''};
+  S.weeklyDone = {};
+  S.days = normalizeDays([]);
+  S.fired = {};
+  S.open = {};
+  render(); toast('New week started today');
+}
+
+function bannerHTML(diff){
+  if(diff <= 6) return '';
+  return `<button class="banner" id="rollWeek" ${dis()}>This plan's week has ended.
+    <small>Tap to start a new week from today (${fmtLong(todayISO())}). This clears the old progress.</small></button>`;
+}
+
 function summaryHTML(todayIdx){
-  const todayNote = todayIdx < 0 ? ' · outside this week' : '';
+  const note = todayIdx < 0 ? ' · before this plan starts' : todayIdx > 6 ? ' · after this plan' : ` · Day ${todayIdx+1} of 7`;
   return `
   <div class="summary">
-    <div><div class="k">Today</div><div class="v">${fmtLong(toISO(new Date()))}${todayNote}</div></div>
+    <div><div class="k">Today</div><div class="v">${fmtLong(todayISO())}${note}</div></div>
     <div><div class="k">Exam</div><div class="v">${examText()}</div></div>
-    <div><div class="k">Grade 9 this week</div><div class="v">${g9Count()} / 6 sessions done</div></div>
+    <div><div class="k">Grade 9 this week</div><div class="v">${g9Count()} / ${N} sessions done</div></div>
   </div>`;
 }
 
@@ -224,7 +260,7 @@ function setupHTML(){
     <summary>Setup & weekly goals</summary>
     <div class="inner">
       <div class="field">
-        <span class="label">Week starts (Monday)</span>
+        <span class="label">Week starts (Day 1)</span>
         <input type="date" data-h="start" value="${S.start}" ${dis()}>
         <span class="hint">${fmtLong(S.start)}</span>
       </div>
@@ -259,11 +295,10 @@ function setupHTML(){
   </details>`;
 }
 
-// One compact row: checkbox, subject, minutes, topic, priority star
 function sessRow(i, k){
   const e = S.days[i][k];
   const isG9 = k === 'g9';
-  const info = isG9 ? G9_INFO[G9_PLAN[i]] : SUBJECTS[k];
+  const info = isG9 ? G9_INFO[G9_PLAN[i]] : SUBJECTS[G12_PLAN[i]];
   return `
   <div class="sess">
     <button class="check ${e.done?'done':''}" style="--c:${info.c}" data-done="${k}" data-di="${i}" aria-label="Mark ${esc(info.name)} done" ${dis()}>${e.done?'✓':''}</button>
@@ -276,30 +311,30 @@ function sessRow(i, k){
 
 function dayBlock(i, diff, todayIdx){
   const d = S.days[i];
-  const keys = [...PAIRS[i], 'g9'];
-  const n = keys.filter(k=>d[k].done).length;
-  const pct = (n / keys.length) * 100;
+  const date = addDays(S.start, i);
+  const n = (d.g12.done?1:0) + (d.g9.done?1:0);
+  const pct = (n / 2) * 100;
   const isToday = i === todayIdx;
   const isPast = i < diff;
   const open = S.open[i] !== undefined ? S.open[i] : !isPast;
   return `
   <details class="day ${isToday?'today':''}" data-day="${i}" ${open?'open':''}>
     <summary>
-      <div><span class="dname">${DAYS[i]}</span><span class="ddate">${fmtLong(addDays(S.start,i))}</span></div>
-      <div class="meta">${isToday?'<span class="pill">Today</span>':''}<span>${n}/${keys.length}</span></div>
+      <div><span class="dname">${dayName(date)}</span><span class="ddate">${fmtLong(date)}</span></div>
+      <div class="meta">${isToday?'<span class="pill">Today</span>':''}<span>${n}/2</span></div>
     </summary>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="grp">Grade 12</div>
-    ${PAIRS[i].map(k=>sessRow(i,k)).join('')}
+    ${sessRow(i,'g12')}
     <div class="grp">Grade 9</div>
     ${sessRow(i,'g9')}
   </details>`;
 }
 
 function reminderRows(){
-  return DAYS.map((name,i)=>`
+  return Array.from({length:N},(_,i)=>`
     <div class="rem">
-      <span>${name}</span>
+      <span>Day ${i+1} · ${fmtLong(addDays(S.start,i))}</span>
       <input type="time" data-rem="${i}" value="${S.reminders[i]||''}">
     </div>`).join('');
 }
@@ -312,13 +347,13 @@ function render(){
   $('#gear').classList.toggle('on', $('#panel').classList.contains('open'));
   $('#reminders').innerHTML = reminderRows();
   $('#content').innerHTML =
+    bannerHTML(diff) +
     summaryHTML(todayIdx) +
     setupHTML() +
     S.days.map((_,i)=>dayBlock(i, diff, todayIdx)).join('');
   save();
 }
 
-// Settings panel (hidden until tapped)
 $('#gear').onclick = ()=>{
   $('#panel').classList.toggle('open');
   $('#gear').classList.toggle('on', $('#panel').classList.contains('open'));
@@ -334,7 +369,7 @@ $('#exportBtn').onclick = ()=>{
   const blob = new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'study-planner-backup-'+toISO(new Date())+'.json';
+  a.download = 'study-planner-backup-'+todayISO()+'.json';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   toast('Backup downloaded');
@@ -347,8 +382,8 @@ $('#importFile').onchange = e=>{
     try{
       const data = JSON.parse(r.result);
       S = Object.assign(freshState(), data);
-      S.start = mondayOf(S.start);
-      S.days = PAIRS.map((p,i)=>Object.assign(blankDay(p), (S.days && S.days[i]) || {}));
+      S.start = S.start || todayISO();
+      S.days = normalizeDays(S.days);
       S.open = S.open || {};
       render(); toast('Backup restored');
     }catch(err){ toast('Invalid backup file'); }
@@ -359,14 +394,8 @@ $('#importFile').onchange = e=>{
 $('#printBtn').onclick = ()=> window.print();
 
 $('#newWeek').onclick = ()=>{
-  if(!confirm('Start a new week? Daily progress, minutes, topics and weekly goals will be cleared. Exam date and exam notes are kept.')) return;
-  S.start = mondayOf('');
-  S.weekly = {chem:'',math:'',bio:'',phys:''};
-  S.weeklyDone = {};
-  S.days = PAIRS.map(blankDay);
-  S.fired = {};
-  S.open = {};
-  render(); toast('New week started');
+  if(!confirm('Start a new week from today? Daily progress, minutes, topics and weekly goals will be cleared. Exam date and exam notes are kept.')) return;
+  resetWeek();
 };
 
 $('#notifyBtn').onclick = async ()=>{
@@ -382,18 +411,16 @@ $('#reminders').addEventListener('change', e=>{
   render();
 });
 
-// Daily reminder check
 function checkReminders(){
   const now = new Date();
   const hhmm = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  const todayISO = toISO(now);
-  const idx = (now.getDay()+6)%7;
-  if(addDays(S.start, idx) !== todayISO) return;
+  const idx = diffFromStart();
+  if(idx < 0 || idx > 6) return;
   if(!S.reminders[idx] || S.reminders[idx] !== hhmm) return;
-  const key = todayISO+'-'+idx;
+  const key = todayISO()+'-'+idx;
   if(S.fired[key]) return;
   S.fired[key] = true; save();
-  const msg = `${DAYS[idx]}: time to study!`;
+  const msg = `Day ${idx+1}: time to study!`;
   if('Notification' in window && Notification.permission==='granted'){
     new Notification('Study Planner', {body: msg});
   }
@@ -403,10 +430,13 @@ setInterval(checkReminders, 30000);
 
 $('#lock').onclick = ()=>{ S.lock=!S.lock; render(); };
 
-// Clicks: checkboxes, stars, weekly goals
 $('#content').addEventListener('click', e=>{
   const t = e.target.closest('button');
   if(!t || S.lock) return;
+  if(t.id === 'rollWeek'){
+    if(confirm('Start a new week from today? The old progress will be cleared. Exam date and exam notes are kept.')) resetWeek();
+    return;
+  }
   if(t.dataset.done){ const x=S.days[+t.dataset.di][t.dataset.done]; x.done=!x.done; }
   else if(t.dataset.star){ const x=S.days[+t.dataset.di][t.dataset.star]; x.star=!x.star; }
   else if(t.dataset.weekly){ S.weeklyDone[t.dataset.weekly]=!S.weeklyDone[t.dataset.weekly]; }
@@ -414,7 +444,6 @@ $('#content').addEventListener('click', e=>{
   render();
 });
 
-// Typing: save without re-rendering so the keyboard stays open
 $('#content').addEventListener('input', e=>{
   const t = e.target;
   if(t.dataset.d){ S.days[+t.dataset.di][t.dataset.d][t.dataset.f] = t.value; }
@@ -426,11 +455,10 @@ $('#content').addEventListener('input', e=>{
 $('#content').addEventListener('change', e=>{
   const t = e.target;
   if(t.dataset.h && t.type==='date'){
-    S[t.dataset.h] = t.dataset.h==='start' ? mondayOf(t.value) : t.value;
+    S[t.dataset.h] = t.value || todayISO();
     render();
   }
 });
-// Remember which days and the setup section are open
 $('#content').addEventListener('toggle', e=>{
   const el = e.target;
   if(el.matches('details.setup')){ S.setupOpen = el.open; }
@@ -438,7 +466,6 @@ $('#content').addEventListener('toggle', e=>{
   save();
 }, true);
 
-// Register the service worker so the app can be installed
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
