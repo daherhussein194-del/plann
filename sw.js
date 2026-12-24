@@ -1,4 +1,4 @@
-const CACHE = 'planner-v4';
+const CACHE = 'planner-v5';
 const FILES = [
   './',
   './index.html',
@@ -26,13 +26,27 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then(cached => {
-      const network = fetch(e.request).then(res => {
+  const url = new URL(e.request.url);
+  const isPage = e.request.mode === 'navigate' ||
+                 url.pathname.endsWith('/') ||
+                 url.pathname.endsWith('index.html');
+
+  // The page itself: network first, so updates show right away
+  if (isPage) {
+    e.respondWith(
+      fetch(e.request).then(res => {
         if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
         return res;
-      }).catch(() => cached || caches.match('./index.html'));
-      return cached || network;
-    })
+      }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Other files (icons, manifest): cache first, for offline use
+  e.respondWith(
+    caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+      if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
+      return res;
+    }))
   );
 });
