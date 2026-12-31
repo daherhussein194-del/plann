@@ -1,31 +1,25 @@
 {
-  "id": "./",
   "name": "My 2027 Life Planner",
-  "short_name": "Life Planner",
-  "description": "My personal study, Quran, worship and daily life planner for 2027.",
+  "short_name": "2027 Planner",
+  "description": "A personal planner for education, Qur'an, worship, habits, study plans and progress.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5f4fb",
-  "theme_color": "#4f2acb",
-  "lang": "en",
+  "background_color": "#f3f4fc",
+  "theme_color": "#4520bd",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-maskable-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }
