@@ -1,204 +1,169 @@
-# 🌙 My 2027 Life Planner
-
-A personal planner for education, Quran, worship and personal development.
-
-## 📚 Education
-
-- Grade 9
-- Grade 10
-- Grade 11
-- Grade 12
-- Daily study tasks
-- Weekly study timetable
-- Monthly planning
-
-## 📖 Quran
-
-- Quran reading tracker
-- Three Juz reading target
-- Memorization tracker
-- Revision tracker
-
-## 🕌 Worship
-
-- Five daily prayers
-- Morning adhkar
-- Evening adhkar
-- Daily dhikr
-
-## 🎯 Personal Development
-
-- Daily habits
-- Social media control
-- Personal goals
-- Progress tracking
-
-## 📅 Planning
-
-- Daily view
-- Weekly view
-- Monthly calendar
-- January and February 2027
-
-## ⚙️ Features
-
-- Automatic progress saving
-- Mobile-friendly design
-- Light and dark themes
-- Installable PWA
-- Simple daily checkboxes
-
-## Built for personal growth
-
-Study consistently, strengthen your faith,
-and make every day meaningful
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#6c4bff">
-  <title>My 2027 Life Planner</title>
-  <style>
-    :root{--purple:#6c4bff;--purple-dark:#5136d9;--bg:#f4f5fb;--card:#fff;--text:#202235;--muted:#73758a;--line:#e8e8f1;--green:#15966b;--shadow:0 8px 28px rgba(36,30,90,.08)}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
-    button{font:inherit;cursor:pointer}.app{max-width:850px;margin:auto;min-height:100vh;padding:18px}
-    header{background:linear-gradient(135deg,#6c4bff,#8c70ff);color:white;padding:24px;border-radius:24px;box-shadow:var(--shadow)}
-    header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:25px;margin:10px 0 5px}header p{margin:0;color:#eee9ff;font-size:14px}
-    .year{background:#ffffff25;border:1px solid #ffffff55;border-radius:30px;padding:8px 12px;font-size:13px}
-    .section-title{font-size:18px;margin:24px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .tile,.panel,.subject{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
-    .tile{min-height:116px;text-align:left;border:1px solid var(--line);color:var(--text)}.tile .emoji{font-size:26px}.tile strong{display:block;margin:10px 0 4px;font-size:16px}.tile small{color:var(--muted)}
-    .tile:hover,.subject:hover{border-color:#c8bcff}.back{border:0;background:#eeeaff;color:var(--purple-dark);border-radius:12px;padding:9px 13px;font-weight:700;margin-bottom:14px}
-    .muted{color:var(--muted)}.grade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.grade{padding:18px;border-radius:16px;border:1px solid var(--line);background:white;text-align:left;color:var(--text)}
-    .grade b{font-size:20px;display:block;margin-bottom:5px}.subject-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .subject{cursor:pointer}.subject .emoji{font-size:24px}.subject h3{font-size:16px;margin:9px 0 5px}.subject p{font-size:12px;color:var(--muted);margin:0 0 12px}
-    .bar{height:8px;background:#eeedf5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--purple);width:0}
-    .progress-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin:8px 0}
-    .unit{background:white;border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}.unit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px}
-    .unit-head strong{font-size:15px}.unit-head small{display:block;color:var(--muted);margin-top:4px}.unit-body{padding:0 14px 14px;border-top:1px solid var(--line)}
-    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.check{display:flex;align-items:center;gap:8px;font-size:13px;color:#45465a}
-    input[type=checkbox]{accent-color:var(--purple);width:17px;height:17px;flex:none}
-    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:12px;padding:10px 13px;background:var(--purple);color:white;font-weight:700}.btn.secondary{background:#eeeaff;color:var(--purple-dark)}.btn.danger{background:#fff0f0;color:#b33}
-    .hidden{display:none!important}.pill{font-size:11px;background:#f0edff;color:var(--purple-dark);padding:5px 8px;border-radius:20px}
-    .empty-note{font-size:13px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 5px}
-    @media(max-width:520px){.app{padding:12px}.subject-list{grid-template-columns:1fr}.checks{grid-template-columns:1fr 1fr}header{padding:20px}.tile{min-height:105px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4520bd">
+<title>My 2027 Life Planner</title>
+<style>
+:root{--purple:#4b20c7;--purple2:#6c4bff;--bg:#f3f4fc;--card:#fff;--ink:#17172b;--muted:#74758b;--line:#e8e8f2;--green:#159b61;--shadow:0 3px 12px #30206a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}body.dark{--bg:#171626;--card:#242238;--ink:#f6f4ff;--muted:#b7b4cb;--line:#39354f;--shadow:0 3px 12px #0003}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding:12px 14px 86px}
+.hero{background:linear-gradient(135deg,#4520bd,#805dff);color:white;border-radius:25px;padding:22px 20px 25px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"☾";position:absolute;right:18px;top:42px;font-size:70px;color:#ffffff22}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.year{border:1px solid #ffffff55;border-radius:30px;padding:8px 12px}.hero h1{font-size:27px;margin:20px 0 7px}.hero p{font-size:14px;margin:0;color:#eeeaff}.hero .greeting{font-weight:bold;font-size:15px;margin-top:16px}
+.page{display:none}.page.active{display:block}.section-title{font-size:19px;margin:23px 3px 12px}.sub{color:var(--muted);font-size:14px;margin:0 3px 14px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{border:1px solid var(--line);background:var(--card);border-radius:17px;padding:16px 13px;text-align:center;color:var(--ink);box-shadow:var(--shadow);min-height:115px}.tile .ico{font-size:28px}.tile b{display:block;margin:7px 0 4px}.tile small{font-size:12px;color:var(--muted)}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);margin:10px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.back{border:0;background:#eae5ff;color:var(--purple);border-radius:12px;padding:9px 13px;font-weight:bold;margin:14px 0 3px}
+body.dark .back{background:#383052;color:#d4c8ff}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grade,.subject{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;text-align:left;color:var(--ink);box-shadow:var(--shadow)}
+.grade b{font-size:19px;display:block;margin-bottom:5px}.subject b{display:block;margin:7px 0 4px}.subject small{color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:30px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:var(--green);width:0}
+.progress{display:flex;align-items:center;gap:14px}.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--p,0%),#e6e6ef 0);flex:none}.ring:before{content:attr(data-value);width:59px;height:59px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:bold;font-size:18px}
+.list{display:grid;gap:8px}.checkrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:11px;border-radius:12px;font-size:14px}.checkrow input{width:19px;height:19px;accent-color:var(--purple);flex:none}.checkrow span{flex:1}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:9px 0;overflow:hidden}.unithead{padding:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}.unitbody{padding:0 13px 13px;border-top:1px solid var(--line)}.pill{font-size:11px;color:var(--purple);background:#eeeaff;border-radius:20px;padding:5px 8px}
+.btn{border:0;border-radius:11px;padding:10px 13px;background:var(--purple);color:white;font-weight:bold}.btn.alt{background:#eeeaff;color:var(--purple)}.btn.red{background:#ffeded;color:#b22}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input[type=text],input[type=number],select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:100%}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.nav{width:min(760px,100%);display:flex;justify-content:space-around;padding:7px 3px max(7px,env(safe-area-inset-bottom))}.nav button{border:0;background:transparent;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;min-width:52px}.nav button span{font-size:20px}.nav button.on{color:var(--purple);font-weight:bold}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calendar div{padding:8px 1px;border-radius:9px;font-size:12px}.calendar .dow{color:var(--muted);font-weight:bold}.calendar .today{background:var(--purple);color:white}.calendar .marked{border:1px solid var(--green)}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
+.notice{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+@media(max-width:390px){.app{padding-left:10px;padding-right:10px}.hero h1{font-size:24px}.tile{padding:13px 8px}.grid2{gap:8px}}
+</style>
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="top"><span>🌱 YOUR YEAR, YOUR PROGRESS</span><span class="year">2027 PLANNER</span></div>
-    <h1>My 2027 Life Planner</h1>
-    <p>Learn consistently, build good habits, and track your progress.</p>
-  </header>
+<header class="hero">
+ <div class="hero-top"><span>🌱 YOUR YEAR, YOUR PROGRESS</span><span class="year">2027 PLANNER</span></div>
+ <h1>My 2027 Life Planner</h1>
+ <p>Learn consistently, build good habits, and track your progress.</p>
+ <div class="greeting">Assalamu Alaikum! 🌙</div>
+ <p>A new year. Better habits.</p>
+</header>
 
-  <main id="home">
-    <h2 class="section-title">Choose your space</h2>
-    <div class="grid">
-      <button class="tile" onclick="openEducation()"><span class="emoji">🎓</span><strong>Education</strong><small>Grades 9–12 · 4 science subjects</small></button>
-      <button class="tile" onclick="showSimple('Qur’an','📖','Track reading, memorisation, and revision here.')"><span class="emoji">📖</span><strong>Qur’an</strong><small>Reading and memorisation</small></button>
-      <button class="tile" onclick="showSimple('Worship','🕌','Track your daily prayers and dhikr here.')"><span class="emoji">🕌</span><strong>Worship</strong><small>Prayer and daily remembrance</small></button>
-      <button class="tile" onclick="showSimple('Personal','🌿','Track your routines and personal goals here.')"><span class="emoji">🌿</span><strong>Personal</strong><small>Habits and self-development</small></button>
-    </div>
-    <h2 class="section-title">Education setup</h2>
-    <div class="panel"><b>Four subjects in every grade</b><p class="empty-note">Mathematics, Physics, Chemistry, and Biology. Each subject starts with 7 units. If a subject has only 6 units, you can remove Unit 7. You can also add units when needed.</p></div>
-  </main>
+<main id="home" class="page active">
+ <h2 class="section-title">Choose your space</h2>
+ <div class="tiles">
+  <button class="tile" onclick="show('education')"><div class="ico">🎓</div><b>Education</b><small>Grades 9–12</small></button>
+  <button class="tile" onclick="show('quran')"><div class="ico">📖</div><b>Qur’an</b><small>Read & memorise</small></button>
+  <button class="tile" onclick="show('worship')"><div class="ico">🕌</div><b>Worship</b><small>Prayers & dhikr</small></button>
+  <button class="tile" onclick="show('personal')"><div class="ico">🎯</div><b>Personal</b><small>Habits & goals</small></button>
+ </div>
+ <h2 class="section-title">Today's Progress</h2>
+ <div class="panel progress"><div class="ring" id="homeRing" data-value="0%" style="--p:0%"></div><div><b id="homeDone">0 Completed</b><p class="small" id="homeRemain">Your daily progress</p></div></div>
+ <div class="panel"><b>⭐ Keep going!</b><p class="notice">Small, steady steps make progress. Open a section to update your checklist.</p></div>
+</main>
 
-  <section id="education" class="hidden">
-    <button class="back" onclick="goHome()">← Home</button>
-    <h2 class="section-title">🎓 Education</h2>
-    <p class="muted">Choose a grade to open its four subjects.</p>
-    <div class="grade-grid" id="grades"></div>
-  </section>
+<main id="education" class="page">
+ <button class="back" onclick="show('home')">← Home</button><h2 class="section-title">🎓 Education</h2><p class="sub">Choose a grade to see its four subjects.</p>
+ <div id="grades" class="grid2"></div>
+</main>
+<main id="subjects" class="page">
+ <button class="back" onclick="show('education')">← Grades</button><h2 class="section-title" id="gradeHeading">Grade 12</h2><p class="sub">Mathematics, Physics, Chemistry and Biology.</p><div id="subjectGrid" class="grid2"></div>
+</main>
+<main id="subjectDetail" class="page">
+ <button class="back" onclick="openGrade(currentGrade)">← Subjects</button><h2 class="section-title" id="subjectHeading">Subject</h2><div class="panel"><div class="row"><b>Subject progress</b><b id="subjectPct">0%</b></div><div class="bar"><span id="subjectBar"></span></div><p class="notice">Each unit has a checklist. Rename units or add/remove units to match your textbook.</p></div>
+ <div class="actions"><button class="btn" onclick="addUnit()">＋ Add unit</button></div><div id="unitList"></div>
+</main>
 
-  <section id="subjects" class="hidden">
-    <button class="back" onclick="openEducation()">← Grades</button>
-    <h2 class="section-title" id="gradeTitle">Grade</h2>
-    <p class="muted">Choose a subject to see its units and checklist.</p>
-    <div class="subject-list" id="subjectList"></div>
-  </section>
+<main id="quran" class="page">
+ <button class="back" onclick="show('home')">← Home</button><h2 class="section-title">📖 Qur’an</h2>
+ <div class="panel"><div class="row"><div><b>3 Juz Target</b><p class="small">60 pages target</p></div><div class="ring" id="quranRing" data-value="0%" style="--p:0%"></div></div><div class="bar"><span id="quranBar"></span></div><div class="row small"><span id="quranPages">0 / 60 pages</span><span>2027 target</span></div></div>
+ <h3 class="section-title">📗 Reading</h3><div class="panel"><label class="checkrow"><input id="readToday" type="checkbox" onchange="saveChecks()"><span>Read today's Qur’an portion</span></label><div class="actions"><label class="small">Pages read <input id="pagesRead" type="number" min="0" max="60" value="0" style="width:75px" onchange="saveQuran()"></label></div></div>
+ <h3 class="section-title">⭐ Memorisation</h3><div class="panel list"><label class="checkrow"><input id="memorise" type="checkbox" onchange="saveChecks()"><span>Memorisation session completed</span></label><label class="checkrow"><input id="reviseQuran" type="checkbox" onchange="saveChecks()"><span>Revised previous memorisation</span></label></div>
+ <p class="notice">You can update the page count as you read. The target is adjustable in Settings.</p>
+</main>
 
-  <section id="unitView" class="hidden">
-    <button class="back" onclick="backToSubjects()">← Subjects</button>
-    <h2 class="section-title" id="subjectTitle">Subject</h2>
-    <div class="panel">
-      <div class="progress-line"><b>Overall subject progress</b><b id="subjectPercent">0%</b></div>
-      <div class="bar"><span id="subjectBar"></span></div>
-      <p class="empty-note">Tick each item when you finish it. Your progress is saved automatically on this device.</p>
-    </div>
-    <div class="actions">
-      <button class="btn" onclick="addUnit()">＋ Add unit</button>
-      <button class="btn secondary" onclick="renameSubject()">Rename subject</button>
-    </div>
-    <div id="units"></div>
-  </section>
+<main id="worship" class="page">
+ <button class="back" onclick="show('home')">← Home</button><h2 class="section-title">🕌 Worship</h2><h3 class="section-title">Five Daily Prayers</h3>
+ <div class="list" id="prayers"></div>
+ <h3 class="section-title">Dhikr & Remembrance</h3><div class="list" id="dhikr"></div>
+ <div class="actions"><button class="btn" onclick="saveWorship()">♥ Save Worship</button><button class="btn alt" onclick="resetWorship()">Reset today's marks</button></div>
+</main>
 
-  <section id="simple" class="hidden">
-    <button class="back" onclick="goHome()">← Home</button>
-    <h2 class="section-title" id="simpleTitle"></h2>
-    <div class="panel"><p id="simpleText" class="empty-note"></p><p class="empty-note">This section is a placeholder for the next build. Your Education tracker is ready to use.</p></div>
-  </section>
-  <div class="footer">Your progress is stored in this browser. Use the same browser and device to keep your checklist.</div>
+<main id="personal" class="page">
+ <button class="back" onclick="show('home')">← Home</button><h2 class="section-title">🎯 Personal Habits & Goals</h2><div class="panel"><b>Today's habits</b><div class="list" id="habits" style="margin-top:12px"></div><div class="actions"><input id="newHabit" type="text" placeholder="Add a habit"><button class="btn" onclick="addHabit()">Add</button></div></div>
+ <div class="panel"><b>My goals</b><p class="notice">Use this space for your important 2027 goals.</p><textarea id="goalsText" rows="4" style="width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)" placeholder="Write your goals..."></textarea><button class="btn" style="margin-top:8px" onclick="saveGoals()">Save goals</button></div>
+</main>
+
+<main id="study" class="page">
+ <button class="back" onclick="show('home')">← Home</button><h2 class="section-title">🗓 Study Plan</h2><div class="panel"><b id="dateHeading">Today's Plan</b><p class="notice">Tick each task when you finish it. Edit the task names to fit your day.</p></div>
+ <div id="studyTasks"></div><div class="actions"><button class="btn" onclick="addStudyTask()">＋ Add task</button><button class="btn alt" onclick="markStudy()">Mark all complete</button></div>
+</main>
+<main id="calendar" class="page">
+ <button class="back" onclick="show('home')">← Home</button><h2 class="section-title">🗓 Calendar</h2><div class="panel"><div class="row"><button class="btn alt" onclick="changeMonth(-1)">‹</button><b id="monthTitle"></b><button class="btn alt" onclick="changeMonth(1)">›</button></div><div class="calendar" id="calendarGrid" style="margin-top:15px"></div></div><div class="panel"><b>This week</b><p class="notice">Use your daily study checklist to keep track of completed tasks.</p></div>
+</main>
+<main id="progress" class="page">
+ <button class="back" onclick="show('home')">← Home</button><h2 class="section-title">📊 Your Progress</h2><div class="panel progress"><div class="ring" id="allRing" data-value="0%" style="--p:0%"></div><div><b>Overall Progress</b><p class="small" id="allPct">Your activity summary</p></div></div><div class="list" id="progressParts"></div>
+</main>
+<main id="settings" class="page">
+ <button class="back" onclick="show('home')">← Home</button><h2 class="section-title">⚙️ Settings</h2><div class="panel">
+ <div class="setting"><span>🌙 Dark mode</span><input id="darkMode" type="checkbox" onchange="toggleDark()"></div>
+ <div class="setting"><span>🌙 Ramadan mode</span><input id="ramadanMode" type="checkbox" onchange="saveSettings()"></div>
+ <div class="setting"><span>📖 Qur’an page target</span><input id="targetPages" type="number" min="1" value="60" style="width:75px" onchange="saveSettings()"></div>
+ <div class="setting"><span>🌐 Language</span><span class="small">English</span></div>
+ </div><div class="panel"><button class="btn red" onclick="clearAll()">Reset all planner data</button><p class="notice">Resetting removes saved checklists and progress from this browser.</p></div>
+</main>
 </div>
-
+<nav class="bottom"><div class="nav">
+ <button id="navhome" class="on" onclick="show('home')"><span>⌂</span>Home</button>
+ <button id="navstudy" onclick="show('study')"><span>🎓</span>Study</button>
+ <button id="navquran" onclick="show('quran')"><span>📖</span>Qur’an</button>
+ <button id="navworship" onclick="show('worship')"><span>☪</span>Dhikr</button>
+ <button id="navmore" onclick="show('settings')"><span>•••</span>More</button>
+</div></nav>
 <script>
-const SUBJECTS = [
-  {name:'Mathematics',emoji:'➗'},
-  {name:'Physics',emoji:'⚛️'},
-  {name:'Chemistry',emoji:'🧪'},
-  {name:'Biology',emoji:'🧬'}
-];
-const STORE='my-2027-life-planner-education-v1';
-let data=JSON.parse(localStorage.getItem(STORE)||'{}');
-let currentGrade=12,currentSubject='Mathematics';
-function save(){localStorage.setItem(STORE,JSON.stringify(data));}
-function key(){return currentGrade+'-'+currentSubject;}
-function ensure(){
-  let k=key();
-  if(!data[k]) data[k]={units:Array.from({length:7},(_,i)=>({name:'Unit '+(i+1),items:[
-    {name:'Lessons completed',done:false},
-    {name:'Exercises completed',done:false},
-    {name:'Unit revision',done:false},
-    {name:'Exam practice',done:false}
-  ]}))};
-  save();return data[k];
-}
-function hideAll(){['home','education','subjects','unitView','simple'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
-function goHome(){hideAll();document.getElementById('home').classList.remove('hidden');}
-function openEducation(){hideAll();document.getElementById('education').classList.remove('hidden');renderGrades();}
-function renderGrades(){
-  document.getElementById('grades').innerHTML=[9,10,11,12].map(g=>`<button class="grade" onclick="openGrade(${g})"><b>Grade ${g}</b><span class="muted">4 subjects · Open →</span></button>`).join('');
-}
-function openGrade(g){
-  currentGrade=g;hideAll();document.getElementById('subjects').classList.remove('hidden');
-  document.getElementById('gradeTitle').textContent='Grade '+g+' · Subjects';
-  document.getElementById('subjectList').innerHTML=SUBJECTS.map(s=>{
-    currentSubject=s.name;let d=ensure();let total=d.units.reduce((a,u)=>a+u.items.length,0);
-    let done=d.units.reduce((a,u)=>a+u.items.filter(x=>x.done).length,0);let pct=total?Math.round(done/total*100):0;
-    return `<div class="subject" onclick="openSubject('${s.name}')"><span class="emoji">${s.emoji}</span><h3>${s.name}</h3><p>${d.units.length} units · ${done}/${total} checklist items</p><div class="bar"><span style="width:${pct}%"></span></div><div class="progress-line"><span>Progress</span><b>${pct}%</b></div></div>`;
-  }).join('');
-}
-function openSubject(s){currentSubject=s;hideAll();document.getElementById('unitView').classList.remove('hidden');renderUnits();}
-function backToSubjects(){openGrade(currentGrade);}
-function renderUnits(){
-  let d=ensure();document.getElementById('subjectTitle').textContent=`Grade ${currentGrade} · ${currentSubject}`;
-  let total=d.units.reduce((a,u)=>a+u.items.length,0),done=d.units.reduce((a,u)=>a+u.items.filter(x=>x.done).length,0),pct=total?Math.round(done/total*100):0;
-  document.getElementById('subjectPercent').textContent=pct+'%';document.getElementById('subjectBar').style.width=pct+'%';
-  document.getElementById('units').innerHTML=d.units.map((u,i)=>{
-    let ud=u.items.filter(x=>x.done).length,up=u.items.length?Math.round(ud/u.items.length*100):0;
-    return `<div class="unit"><div class="unit-head"><div><strong>${escapeHtml(u.name)}</strong><small>${ud}/${u.items.length} completed · ${up}%</small></div><span class="pill">Unit ${i+1}</span></div><div class="unit-body"><div class="checks">${u.items.map((it,j)=>`<label class="check"><input type="checkbox" ${it.done?'checked':''} onchange="toggleItem(${i},${j},this.checked)"><span>${escapeHtml(it.name)}</span></label>`).join('')}</div><div class="actions"><button class="btn secondary" onclick="addItem(${i})">＋ Add checklist item</button><button class="btn secondary" onclick="renameUnit(${i})">Rename</button><button class="btn danger" onclick="removeUnit(${i})">Remove unit</button></div></div></div>`;
-  }).join('');
-}
-function toggleItem(i,j,v){ensure().units[i].items[j].done=v;save();renderUnits();}
-function addUnit(){let d=ensure();d.units.push({name:'Unit '+(d.units.length+1),items:[{name:'Lessons completed',done:false},{name:'Exercises completed',done:false},{name:'Unit revision',done:false},{name:'Exam practice',done:false}]});save();renderUnits();}
-function removeUnit(i){if(!confirm('Remove this unit and its checklist?'))return;ensure().units.splice(i,1);save();renderUnits();}
-function addItem(i){let name=prompt('Enter a checklist item:','New lesson');if(!name||!name.trim())return;ensure().units[i].items.push({name:name.trim(),done:false});save();renderUnits();}
-function renameUnit(i){let u=ensure().units[i],name=prompt('Unit name:',u.name);if(name&&name.trim()){u.name=name.trim();save();renderUnits();}}
-function renameSubject(){let name=prompt('Subject display name:',currentSubject);if(name&&name.trim()){currentSubject=name.trim();let d=ensure();save();renderUnits();}}
-function showSimple(title,emoji,desc){hideAll();document.getElementById('simple').classList.remove('hidden');document.getElementById('simpleTitle').textContent=emoji+' '+title;document.getElementById('simpleText').textContent=desc;}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-renderGrades();
+const DB='life-planner-complete-2027-v1';
+let state=JSON.parse(localStorage.getItem(DB)||'{}');
+const subjects=['Mathematics','Physics','Chemistry','Biology'];
+const icons={Mathematics:'➗',Physics:'⚛️',Chemistry:'🧪',Biology:'🧬'};
+let currentGrade=12,currentSubject='Mathematics',monthView=new Date(2027,0,1);
+function persist(){localStorage.setItem(DB,JSON.stringify(state));updateHome()}
+function obj(path,def){let x=state;for(let i=0;i<path.length-1;i++)x=x[path[i]]??(x[path[i]]={});let k=path[path.length-1];if(x[k]===undefined)x[k]=def;return x[k]}
+function subjectData(g,s){return obj(['education',g,s],{units:Array.from({length:7},(_,i)=>({name:'Unit '+(i+1),items:[{name:'Lessons completed',done:false},{name:'Exercises completed',done:false},{name:'Unit revision',done:false},{name:'Exam practice',done:false}]}))})}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));let n=document.getElementById('nav'+id);if(n)n.classList.add('on');if(id==='education')renderGrades();if(id==='worship')renderWorship();if(id==='personal')renderHabits();if(id==='study')renderStudy();if(id==='calendar')renderCalendar();if(id==='progress')renderProgress();updateHome();window.scrollTo(0,0)}
+function renderGrades(){document.getElementById('grades').innerHTML=[9,10,11,12].map(g=>`<button class="grade" onclick="openGrade(${g})"><b>Grade ${g}</b><span class="small">${g===9?'Foundations':g===10?'Build knowledge':g===11?'Advanced study':'Exam preparation'} · Open →</span></button>`).join('')}
+function openGrade(g){currentGrade=g;document.getElementById('gradeHeading').textContent='Grade '+g;document.getElementById('subjectGrid').innerHTML=subjects.map(s=>{let d=subjectData(g,s),total=d.units.reduce((a,u)=>a+u.items.length,0),done=d.units.reduce((a,u)=>a+u.items.filter(x=>x.done).length,0),p=total?Math.round(done/total*100):0;return `<button class="subject" onclick="openSubject('${s}')"><span>${icons[s]}</span><b>${s}</b><small>${d.units.length} units · ${p}% completed</small><div class="bar"><span style="width:${p}%"></span></div></button>`}).join('');show('subjects')}
+function openSubject(s){currentSubject=s;renderSubject();show('subjectDetail')}
+function renderSubject(){let d=subjectData(currentGrade,currentSubject),total=d.units.reduce((a,u)=>a+u.items.length,0),done=d.units.reduce((a,u)=>a+u.items.filter(x=>x.done).length,0),p=total?Math.round(done/total*100):0;document.getElementById('subjectHeading').textContent=`Grade ${currentGrade} · ${currentSubject}`;document.getElementById('subjectPct').textContent=p+'%';document.getElementById('subjectBar').style.width=p+'%';document.getElementById('unitList').innerHTML=d.units.map((u,i)=>`<div class="unit"><div class="unithead"><b>${esc(u.name)}</b><span class="pill">${u.items.filter(x=>x.done).length}/${u.items.length}</span></div><div class="unitbody"><div class="list">${u.items.map((it,j)=>`<label class="checkrow"><input type="checkbox" ${it.done?'checked':''} onchange="toggleUnit(${i},${j},this.checked)"><span>${esc(it.name)}</span></label>`).join('')}</div><div class="actions"><button class="btn alt" onclick="addUnitItem(${i})">＋ Add checklist item</button><button class="btn alt" onclick="renameUnit(${i})">Rename unit</button><button class="btn red" onclick="deleteUnit(${i})">Remove</button></div></div></div>`).join('')}
+function toggleUnit(i,j,v){subjectData(currentGrade,currentSubject).units[i].items[j].done=v;persist();renderSubject()}
+function addUnit(){let d=subjectData(currentGrade,currentSubject);d.units.push({name:'Unit '+(d.units.length+1),items:[{name:'Lessons completed',done:false},{name:'Exercises completed',done:false},{name:'Unit revision',done:false},{name:'Exam practice',done:false}]});persist();renderSubject()}
+function addUnitItem(i){let n=prompt('Checklist item name:','Lesson 1');if(n&&n.trim()){subjectData(currentGrade,currentSubject).units[i].items.push({name:n.trim(),done:false});persist();renderSubject()}}
+function renameUnit(i){let u=subjectData(currentGrade,currentSubject).units[i],n=prompt('Unit name:',u.name);if(n&&n.trim()){u.name=n.trim();persist();renderSubject()}}
+function deleteUnit(i){if(confirm('Remove this unit?')){subjectData(currentGrade,currentSubject).units.splice(i,1);persist();renderSubject()}}
+function renderWorship(){let prayers=['Fajr','Dhuhr','Asr','Maghrib','Isha'],dh=['Morning Adhkar','Evening Adhkar','After-prayer Dhikr'];document.getElementById('prayers').innerHTML=prayers.map(x=>checkTemplate('prayer',x)).join('');document.getElementById('dhikr').innerHTML=dh.map(x=>checkTemplate('dhikr',x)).join('')}
+function checkTemplate(group,name){let v=!!obj(['daily',todayKey(),group,name],false);return `<label class="checkrow"><input type="checkbox" ${v?'checked':''} onchange="setDaily('${group}','${name}',this.checked)"><span>${name}</span><small>${v?'Done':'Mark'}</small></label>`}
+function setDaily(g,n,v){obj(['daily',todayKey(),g,n],false);state.daily[todayKey()][g][n]=v;persist()}
+function saveWorship(){persist();alert('Worship progress saved.')}
+function resetWorship(){if(confirm("Reset today's prayer and dhikr marks?")){delete state.daily?.[todayKey()];persist();renderWorship()}}
+function saveChecks(){['readToday','memorise','reviseQuran'].forEach(id=>state[id]=document.getElementById(id).checked);persist()}
+function saveQuran(){let p=Math.max(0,Number(document.getElementById('pagesRead').value)||0);state.quranPages=p;persist();renderQuran()}
+function renderQuran(){let p=Number(state.quranPages||0),t=Number(state.targetPages||60),pct=Math.min(100,Math.round(p/t*100));document.getElementById('quranPages').textContent=p+' / '+t+' pages';document.getElementById('quranBar').style.width=pct+'%';setRing('quranRing',pct);document.getElementById('pagesRead').value=p;['readToday','memorise','reviseQuran'].forEach(id=>document.getElementById(id).checked=!!state[id])}
+function renderHabits(){let h=state.habits||['Wake up on time','Limit social media','Study consistently','Sleep on time'];document.getElementById('habits').innerHTML=h.map((x,i)=>`<label class="checkrow"><input type="checkbox" ${state.habitDone?.[todayKey()]?.[i]?'checked':''} onchange="habitToggle(${i},this.checked)"><span>${esc(x)}</span></label>`).join('')}
+function habitToggle(i,v){obj(['habitDone',todayKey()],{});state.habitDone[todayKey()][i]=v;persist()}
+function addHabit(){let x=document.getElementById('newHabit').value.trim();if(!x)return;(state.habits??=['Wake up on time','Limit social media','Study consistently','Sleep on time']).push(x);document.getElementById('newHabit').value='';persist();renderHabits()}
+function saveGoals(){state.goals=document.getElementById('goalsText').value;persist();alert('Goals saved.')}
+function defaultTasks(){return [{name:'Afternoon (2:00–5:00 PM)',items:['Grade 12 – Mathematics (20 pages)','Grade 12 – Physics (20 pages)']},{name:'Evening (7:00–10:00 PM)',items:['Grade 9 – Mathematics (review)','Qur’an reading / memorisation']},{name:'Night (Optional)',items:['Revision and practice']}]}
+function renderStudy(){let tasks=state.studyTasks||defaultTasks();document.getElementById('studyTasks').innerHTML=tasks.map((g,i)=>`<div class="panel"><b>${esc(g.name)}</b><div class="list" style="margin-top:10px">${g.items.map((x,j)=>`<label class="checkrow"><input type="checkbox" ${state.studyDone?.[todayKey()]?.[i+'-'+j]?'checked':''} onchange="studyToggle('${i}-${j}',this.checked)"><span>${esc(x)}</span></label>`).join('')}</div></div>`).join('')}
+function studyToggle(k,v){obj(['studyDone',todayKey()],{});state.studyDone[todayKey()][k]=v;persist()}
+function addStudyTask(){let x=prompt('Enter a task:');if(!x||!x.trim())return;let tasks=state.studyTasks||defaultTasks();tasks.push({name:'Extra task',items:[x.trim()]});state.studyTasks=tasks;persist();renderStudy()}
+function markStudy(){let tasks=state.studyTasks||defaultTasks();obj(['studyDone',todayKey()],{});tasks.forEach((g,i)=>g.items.forEach((x,j)=>state.studyDone[todayKey()][i+'-'+j]=true));persist();renderStudy()}
+function renderCalendar(){let y=monthView.getFullYear(),m=monthView.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();document.getElementById('monthTitle').textContent=monthView.toLocaleString('en',{month:'long',year:'numeric'});let names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let out=names.map(x=>`<div class="dow">${x}</div>`).join('');for(let i=0;i<first;i++)out+='<div></div>';for(let d=1;d<=days;d++){let today=new Date();let istoday=d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear();out+=`<div class="${istoday?'today':''}">${d}</div>`}document.getElementById('calendarGrid').innerHTML=out}
+function changeMonth(n){monthView.setMonth(monthView.getMonth()+n);renderCalendar()}
+function renderProgress(){let names=['Education','Qur’an','Worship','Personal'],vals=[educationProgress(),quranProgress(),worshipProgress(),habitProgress()],avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);setRing('allRing',avg);document.getElementById('allPct').textContent=avg+'% overall progress';document.getElementById('progressParts').innerHTML=names.map((n,i)=>`<div class="panel"><div class="row"><b>${n}</b><b>${vals[i]}%</b></div><div class="bar"><span style="width:${vals[i]}%"></span></div></div>`).join('')}
+function educationProgress(){let total=0,done=0;[9,10,11,12].forEach(g=>subjects.forEach(s=>{let d=subjectData(g,s);d.units.forEach(u=>u.items.forEach(x=>{total++;if(x.done)done++}))}));return total?Math.round(done/total*100):0}
+function quranProgress(){return Math.min(100,Math.round((Number(state.quranPages||0)/Number(state.targetPages||60))*100))}
+function worshipProgress(){let x=state.daily?.[todayKey()]||{},a=[...Object.values(x.prayer||{}),...Object.values(x.dhikr||{})];return a.length?Math.round(a.filter(Boolean).length/8*100):0}
+function habitProgress(){let a=state.habits||['Wake up on time','Limit social media','Study consistently','Sleep on time'],d=Object.values(state.habitDone?.[todayKey()]||{}).filter(Boolean).length;return a.length?Math.round(d/a.length*100):0}
+function setRing(id,p){let e=document.getElementById(id);if(e){e.style.setProperty('--p',p+'%');e.dataset.value=p+'%'}}
+function updateHome(){let a=[educationProgress(),quranProgress(),worshipProgress(),habitProgress()],p=Math.round(a.reduce((x,y)=>x+y,0)/4);setRing('homeRing',p);document.getElementById('homeDone').textContent=p+'% overall progress';document.getElementById('homeRemain').textContent='Education · Qur’an · Worship · Personal'}
+function toggleDark(){document.body.classList.toggle('dark',document.getElementById('darkMode').checked);state.dark=document.getElementById('darkMode').checked;persist()}
+function saveSettings(){state.ramadan=document.getElementById('ramadanMode').checked;state.targetPages=Math.max(1,Number(document.getElementById('targetPages').value)||60);persist();renderQuran()}
+function clearAll(){if(confirm('Are you sure? This clears all saved planner progress.')){localStorage.removeItem(DB);state={};location.reload()}}
+function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function init(){document.body.classList.toggle('dark',!!state.dark);document.getElementById('darkMode').checked=!!state.dark;document.getElementById('ramadanMode').checked=!!state.ramadan;document.getElementById('targetPages').value=state.targetPages||60;document.getElementById('goalsText').value=state.goals||'';renderGrades();renderQuran();renderWorship();renderHabits();updateHome()}
+init();
 </script>
-</body>
-</html>
+</body></html>
