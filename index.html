@@ -2,658 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0e1016">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Study Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4f2acb">
+<title>My 2027 Life Planner</title>
 <style>
-:root{
-  --bg:#0e1016;--surface:#161922;--surface2:#1c2030;--line:#262b3a;
-  --text:#e8ebf3;--muted:#8a92a6;--accent:#8b7cf6;--gold:#ffd166;
-  --chem:#f472b6;--math:#60a5fa;--bio:#4ade80;--phys:#fb923c;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg)}
-body{color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
-.app{width:100%;max-width:440px;padding:12px 16px 32px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.title{font-size:22px;font-weight:800;letter-spacing:-.3px}
-.sub{font-size:12px;color:var(--muted);margin-top:2px}
-.iconbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-.iconbtn.on{border-color:var(--accent)}
-
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
-.k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
-.big{font-size:17px;font-weight:800;margin-top:2px}
-.v{font-size:14px;font-weight:600}
-.muted{color:var(--muted);font-size:12px}
-.head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:6px}
-.ring{flex-shrink:0}
-.ring .rbg{fill:none;stroke:var(--line);stroke-width:6}
-.ring .rfg{fill:none;stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:32px 32px;transition:stroke-dashoffset .5s ease}
-.ring text{fill:var(--text);font-size:12px;font-weight:800}
-.row2{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
-.row2 input{width:80px;text-align:center}
-.row2 .spacer{flex:1}
-
-.qbtn{width:100%;margin-top:10px;border:none;border-radius:12px;padding:11px;font:inherit;font-weight:800;font-size:14px;color:#0e1016;background:linear-gradient(90deg,var(--gold),#ffb347);cursor:pointer}
-.qbtn.done{background:var(--surface2);color:var(--gold);border:1px solid var(--gold)}
-.qbtn:disabled{opacity:.5;cursor:default}
-.quote{margin-top:10px;font-size:13px;color:var(--muted);font-style:italic;line-height:1.4}
-.quote span{display:block;font-style:normal;font-size:11px;margin-top:4px;color:#6f778b}
-
-.tcol{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
-.tbtns{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:10px}
-.btn{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-weight:700;cursor:pointer;font-size:13px}
-.btn.big{font-size:16px;font-weight:800;border-color:var(--bio);color:var(--bio)}
-.btn.danger{color:#ff7b7b}
-.btn:disabled{opacity:.4;cursor:default}
-select{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:13px;width:100%}
-select option{background:var(--surface)}
-
-.prow{display:flex;gap:5px;margin-top:8px}
-.pbtn{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:8px 0;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-.pbtn.on{border-color:var(--bio);color:var(--bio)}
-
-.banner{width:100%;background:var(--accent);color:#fff;border:none;border-radius:14px;padding:12px 14px;font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer;margin-bottom:12px}
-.banner small{display:block;font-weight:500;opacity:.9;margin-top:3px}
-.summary{display:flex;flex-direction:column;gap:8px}
-
-.setup{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
-.setup>summary{padding:12px 14px;font-weight:700;cursor:pointer;list-style:none}
-.setup>summary::-webkit-details-marker{display:none}
-.inner{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}
-.field{display:flex;flex-direction:column;gap:2px}
-.label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-.hint{font-size:12px;color:var(--muted)}
-.legend{font-size:12px;color:var(--muted)}
-.wrow{display:flex;align-items:center;gap:8px}
-.wrow input{flex:1}
-
-input,textarea{background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--text);font:inherit;font-size:14px;padding:6px 2px;outline:none;width:100%;min-width:0}
-input:focus,textarea:focus{border-bottom-color:var(--accent)}
-input::placeholder,textarea::placeholder{color:#7c8498;opacity:1}
-input:disabled,textarea:disabled{opacity:.5}
-input[type=number]{-moz-appearance:textfield}
-textarea{resize:vertical}
-
-.day{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
-.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.day>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;gap:8px}
-.day>summary::-webkit-details-marker{display:none}
-.dname{font-weight:800;font-size:16px}
-.ddate{font-size:12px;color:var(--muted);margin-left:8px;font-weight:500}
-.meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);white-space:nowrap}
-.pill{background:var(--accent);color:#fff;border-radius:999px;padding:2px 8px;font-weight:700;font-size:11px}
-.bar{height:4px;background:var(--line);margin:0 14px 2px;border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .3s}
-.grp{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);padding:10px 14px 4px;font-weight:700}
-.sess{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
-.sname{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-weight:700;font-size:13px;white-space:nowrap}
-.check{width:24px;height:24px;border-radius:7px;border:2px solid var(--c);background:transparent;color:#0e1016;font-weight:800;font-size:12px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0}
-.check.done{background:var(--c)}
-.min{width:60px;flex-shrink:0;text-align:center;font-size:13px}
-.topic{flex:1;min-width:90px;font-size:13px}
-.star{background:none;border:none;color:#4a5064;font-size:18px;cursor:pointer;padding:0 2px;line-height:1;flex-shrink:0}
-.star.on{color:var(--gold)}
-.rest{padding:12px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-
-.panel{display:none;margin:8px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;flex-direction:column;gap:10px}
-.panel.open{display:flex}
-.panel h3{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-top:4px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rem{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:8px;font-size:12px}
-.savedmsg{font-size:12px;color:var(--muted);text-align:center;min-height:16px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#0e1016;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
-.toast.show{opacity:1}
-
-@media print{
-  .panel,.iconbtn,.toast,.banner,.qbtn,.tbtns,.prow{display:none!important}
-  body,html{background:#fff;color:#000}
-  .card,.setup,.day{background:#fff;color:#000;border-color:#999;box-shadow:none}
-  input,textarea{color:#000;border-color:#999}
-  .check{color:#000}
-}
+:root{--purple:#4f2acb;--deep:#32158d;--ink:#20213a;--muted:#6d7088;--bg:#f5f4fb;--card:#fff;--line:#e8e5f3;--green:#159653;--soft:#eeeaff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#32158d,#6745e5);color:white;padding:22px 18px 25px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:21px;font-weight:800}.sub{opacity:.86;font-size:13px;margin-top:4px}
+main{max-width:850px;margin:auto;padding:15px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+button,select,input{font:inherit}button{border:0;cursor:pointer}
+.tab{padding:11px;border-radius:12px;background:#eae6fa;color:var(--deep);font-weight:700}.tab.active{background:var(--purple);color:white}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #31205b0a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2{font-size:18px;margin:2px 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px}.arrow{background:var(--soft);color:var(--deep);border-radius:10px;padding:8px 13px;font-weight:800}
+.pill{font-size:12px;background:#eeeaff;color:#4b2abb;border-radius:30px;padding:5px 9px;font-weight:700}
+.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}
+.task input{width:19px;height:19px;accent-color:var(--green);margin-top:2px}.task.done .taskname{text-decoration:line-through;color:#8a8da0}
+.taskname{font-weight:650;font-size:14px}.detail{font-size:12px;color:var(--muted);margin-top:3px}
+.time{font-size:12px;color:var(--deep);font-weight:750;min-width:92px}
+.add{background:var(--purple);color:white;padding:10px 13px;border-radius:11px;font-weight:700}.light{background:var(--soft);color:var(--deep);padding:9px 12px;border-radius:10px;font-weight:700}
+input[type=text],select{border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);width:100%}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.formgrid .wide{grid-column:1/-1}
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.day{background:#f8f7fc;border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center;min-height:80px}.day strong{font-size:12px}.day small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.day.selected{border:2px solid var(--purple);background:#f0ecff}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin:4px 2px 0}
+.monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.monthcell{min-height:47px;border:1px solid var(--line);border-radius:9px;background:#faf9fd;text-align:center;padding:7px 2px;font-size:12px}.monthcell.selected{background:var(--soft);border:2px solid var(--purple);font-weight:800}.monthcell.blank{background:transparent;border:0}
+.progress{height:9px;background:#e9e7f1;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#19a45b,#55ca83);width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f6f3ff;border-radius:12px;padding:11px}.stat b{font-size:20px;color:var(--deep);display:block}.stat small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(max-width:520px){main{padding:11px}.weekgrid{gap:3px}.day{padding:7px 1px}.day strong{font-size:10px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.time{min-width:75px}.stats{gap:5px}}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="top">
-    <div>
-      <div class="title">Study Planner</div>
-      <div class="sub">Small steps daily… big results later!</div>
-    </div>
-    <button class="iconbtn" id="gear" title="Settings" aria-label="Settings">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-    </button>
-  </div>
-
-  <div class="panel" id="panel">
-    <h3>Save & backup</h3>
-    <div class="btns">
-      <button class="btn" id="saveNow">Save now</button>
-      <button class="btn" id="exportBtn">Export backup</button>
-      <button class="btn" id="importBtn">Import backup</button>
-      <button class="btn" id="printBtn">Screenshot / PDF</button>
-    </div>
-    <input type="file" id="importFile" accept="application/json" hidden>
-    <div class="savedmsg" id="savedMsg"></div>
-
-    <h3>Week</h3>
-    <button class="btn danger" id="newWeek">Start new week from today (clears study progress)</button>
-
-    <h3>Reminders</h3>
-    <button class="btn" id="notifyBtn">Turn on notifications</button>
-    <div class="rem"><span>Quran reminder</span><input type="time" id="qTime"></div>
-    <div id="reminders"></div>
-    <div class="muted">Reminders work while the app is open. For guaranteed alarms, also set one in your phone's clock app.</div>
-
-    <h3>Lock study planner</h3>
-    <button class="btn" id="lock">Lock editing</button>
-  </div>
-
-  <div id="content"></div>
+<header><div class="top"><div><div class="brand">🌙 My 2027 Life Planner</div><div class="sub">Study with purpose. Build steady habits.</div></div><span style="font-size:27px">📚</span></div></header>
+<main>
+<div class="nav">
+<button class="tab active" data-view="daily">Daily</button>
+<button class="tab" data-view="weekly">Weekly</button>
+<button class="tab" data-view="monthly">Monthly</button>
 </div>
-<div class="toast" id="toast"></div>
-
+<section class="panel">
+ <div class="datebar"><button class="arrow" id="prev">‹</button><div style="text-align:center"><h2 id="periodTitle">Friday, January 1</h2><div class="muted" id="periodSub">Your plan for the day</div></div><button class="arrow" id="next">›</button></div>
+ <div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="light" id="today">Go to today</button><button class="light" id="monthJump">January / February</button></div>
+</section>
+<section id="dailyView">
+ <div class="panel"><div class="row"><h2>Today's tasks</h2><span class="pill" id="dayCount">0 / 0 done</span></div><div class="progress"><span id="dayBar"></span></div><div id="taskList"></div></div>
+ <div class="panel"><h3>＋ Add a task</h3><div class="formgrid">
+  <div class="wide"><input id="newName" type="text" placeholder="Task (e.g. Grade 12 Maths revision)"></div>
+  <div><select id="newCategory"><option>Grade 12</option><option>Grade 11</option><option>Grade 10</option><option>Grade 9</option><option>Qur'an</option><option>Worship</option><option>Personal</option></select></div>
+  <div><input id="newTime" type="text" placeholder="Time (e.g. 7:00–8:00 PM)"></div>
+  <div class="wide"><input id="newDetail" type="text" placeholder="Chapter, pages, or extra details (optional)"></div>
+  <div class="wide"><button class="add" id="addTask" style="width:100%">Add to this day</button></div>
+ </div></div>
+</section>
+<section id="weeklyView" hidden>
+ <div class="panel"><div class="row"><h2>Plan your week</h2><span class="pill">Select a day to edit</span></div><div class="weekgrid" id="weekGrid"></div><p class="muted">Choose any day to see its tasks in Daily view. Use the arrows to move between weeks.</p><button class="add" id="editSelected">Open selected day</button></div>
+ <div class="panel"><h3>Weekly progress</h3><div class="stats"><div class="stat"><b id="weekDone">0</b><small>Completed</small></div><div class="stat"><b id="weekLeft">0</b><small>Remaining</small></div><div class="stat"><b id="weekPct">0%</b><small>Completion</small></div></div><div class="progress" style="margin-top:12px"><span id="weekBar"></span></div></div>
+</section>
+<section id="monthlyView" hidden>
+ <div class="panel"><div class="row"><h2 id="monthTitle">January 2027</h2><span class="pill">Tap a date</span></div><div class="monthgrid" id="monthGrid"></div><p class="muted">Dates with a green dot have planned tasks. Select a date, then open Daily view to see or edit it.</p><button class="add" id="monthOpen">Open selected day</button></div>
+</section>
+<section class="panel"><div class="row"><h2>Overall progress</h2><span class="pill" id="overallPct">0%</span></div><div class="progress"><span id="overallBar"></span></div><p class="muted" id="overallText">Your checked tasks will be saved on this device.</p></section>
+</main>
+<footer>January–February 2027 • Your tasks are saved automatically in this browser.</footer>
 <script>
-const SUBJECTS = {
-  chem:{name:'Chemistry',c:'var(--chem)',icon:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>'},
-  math:{name:'Mathematics',c:'var(--math)',icon:'<path d="M18 5H6l6 7-6 7h12"/>'},
-  bio:{name:'Biology',c:'var(--bio)',icon:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>'},
-  phys:{name:'Physics',c:'var(--phys)',icon:'<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>'}
-};
-// Timetable from the handwritten plan. null = rest day (Sunday).
-const G12_PLAN = ['math','phys','bio','chem','math','phys',null];
-const G9_PLAN  = ['math','phys','chem','bio','chem','phys',null];
-const G9_TOTAL = G9_PLAN.filter(Boolean).length;
-const KEYS = Object.keys(SUBJECTS);
-const N = 7;
-const STORE = 'studyPlanner';
-
-const QURAN_TOTAL = 604;
-const MILESTONES = [10,50,100,200,300,400,500,604];
-const PHRASES = ['Subhanallah','Alhamdulillah','Allahu Akbar','Astaghfirullah','La ilaha illallah'];
-const PRAYERS = [['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']];
-const QUOTES = [
-  {t:'Indeed, with hardship comes ease.', r:'Quran 94:6'},
-  {t:'And say: My Lord, increase me in knowledge.', r:'Quran 20:114'},
-  {t:'Read, in the name of your Lord who created.', r:'Quran 96:1'},
-  {t:'Whoever travels a path in search of knowledge, Allah makes easy for him a path to Paradise.', r:'Hadith, Muslim'},
-  {t:'So remember Me; I will remember you.', r:'Quran 2:152'},
-  {t:'Indeed, Allah does not change the condition of a people until they change what is in themselves.', r:'Quran 13:11'}
+const start=new Date(2027,0,1); let selected=new Date(2027,0,1), view='daily';
+const key='my-life-planner-jan-feb-2027-v1';
+const seed=[
+ ['Grade 12','Main study block','2:00–3:15 PM','Choose the current exit-exam subject and exact lesson from your notes.'],
+ ['Grade 12','Practice and recall','3:15–4:00 PM','Solve questions and write down mistakes.'],
+ ['Grade 9','Foundation lesson','7:00–7:45 PM','Start with one topic; record the chapter and pages you use.'],
+ ['Qur’an','Reading','After a prayer','Read a manageable portion toward the three-Juz target.'],
+ ['Worship','Prayers and dhikr','Throughout the day','Tick each prayer and dhikr task when completed.']
 ];
-
-function toISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function todayISO(){ return toISO(new Date()); }
-function addDays(str, n){ const d = new Date(str+'T00:00'); d.setDate(d.getDate()+n); return toISO(d); }
-function fmtLong(str){ return new Date(str+'T00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); }
-function dayName(str){ return new Date(str+'T00:00').toLocaleDateString('en-US',{weekday:'long'}); }
-function dayOfYear(){ const d = new Date(todayISO()+'T00:00'); return Math.floor((d - new Date(d.getFullYear(),0,0)) / 86400000); }
-function clampInt(v,min,max){ const n = parseInt(v,10); if(isNaN(n)) return min; return Math.max(min, Math.min(max, n)); }
-
-function blankSession(){ return {done:false,star:false,min:'',topic:''}; }
-function blankDay(){ return {g12: blankSession(), g9: blankSession()}; }
-function normalizeDays(days){
-  return Array.from({length:N},(_,i)=>{
-    const src = (days && days[i]) || {};
-    const out = blankDay();
-    if(src.g12) out.g12 = Object.assign(blankSession(), src.g12);
-    if(src.g9) out.g9 = Object.assign(blankSession(), src.g9);
-    return out;
-  });
-}
-function freshState(){
-  return {
-    lock:false, cleanStartV2:false,
-    start:todayISO(), exam:'', goal:'',
-    weekly:{chem:'',math:'',bio:'',phys:''}, weeklyDone:{},
-    examNotes:{chem:'',math:'',bio:'',phys:''},
-    days:normalizeDays([]),
-    reminders:{}, quranTime:'',
-    quran:{last:0, log:{}},
-    tasbih:{phrase:PHRASES[0], custom:'', target:33, count:0, daily:{}},
-    prayers:{},
-    fired:{}, open:{}, setupOpen:false
-  };
-}
-// Fill in any missing fields, including older saves
-function hydrate(obj){
-  const s = Object.assign(freshState(), obj || {});
-  s.start = s.start || todayISO();
-  s.days = normalizeDays(s.days);
-  s.weekly = Object.assign({chem:'',math:'',bio:'',phys:''}, s.weekly || {});
-  s.examNotes = Object.assign({chem:'',math:'',bio:'',phys:''}, s.examNotes || {});
-  s.weeklyDone = s.weeklyDone || {};
-  s.open = s.open || {};
-  s.reminders = s.reminders || {};
-  s.fired = s.fired || {};
-  s.prayers = s.prayers || {};
-  s.quranTime = s.quranTime || '';
-  const q = s.quran || {};
-  s.quran = { last: q.last !== undefined ? q.last : Math.max(0, (q.next || 1) - 1), log: q.log || {} };
-  s.tasbih = Object.assign({phrase:PHRASES[0], custom:'', target:33, count:0, daily:{}}, s.tasbih || {});
-  s.tasbih.daily = s.tasbih.daily || {};
-  return s;
-}
-function loadRaw(){ try{ const v = localStorage.getItem(STORE); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
-
-let S = hydrate(loadRaw());
-// One-time clean start for the study week (Quran, tasbih and prayers are kept)
-if(!S.cleanStartV2){
-  S.start = todayISO();
-  S.weekly = {chem:'',math:'',bio:'',phys:''};
-  S.weeklyDone = {};
-  S.days = normalizeDays([]);
-  S.fired = {};
-  S.open = {};
-  S.cleanStartV2 = true;
-}
-
-function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); return true; }catch(e){ return false; } }
-
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dis = () => S.lock ? 'disabled' : '';
-const svg = p => `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2200);
-}
-function ringSVG(pct, text, color){
-  const C = 2*Math.PI*26, p = Math.max(0, Math.min(1, pct));
-  return `<svg class="ring" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="${esc(text)}">
-    <circle class="rbg" cx="32" cy="32" r="26"/>
-    <circle class="rfg" cx="32" cy="32" r="26" stroke="${color}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-p)).toFixed(2)}"/>
-    <text x="32" y="37" text-anchor="middle">${esc(text)}</text></svg>`;
-}
-
-// ---------- Tasbih ----------
-function tasbihPhrase(){ return S.tasbih.phrase === 'Custom' ? (S.tasbih.custom || 'Dhikr') : S.tasbih.phrase; }
-function tasbihHTML(){
-  const t = S.tasbih, today = todayISO();
-  const pct = t.count / Math.max(1, t.target);
-  const options = [...PHRASES, 'Custom'].map(p => `<option ${p===t.phrase?'selected':''}>${esc(p)}</option>`).join('');
-  return `
-  <div class="card">
-    <div class="k">Tasbih</div>
-    <div class="head">
-      ${ringSVG(pct, String(t.count), 'var(--bio)')}
-      <div class="tcol">
-        <select id="tPhrase" aria-label="Choose dhikr" ${dis()}>${options}</select>
-        ${t.phrase==='Custom' ? `<input id="tCustom" placeholder="Type your dhikr" value="${esc(t.custom)}">` : ''}
-        <div class="row2">
-          <label for="tCount">Count</label><input type="number" id="tCount" min="0" value="${t.count}">
-          <span class="spacer"></span>
-          <label for="tTarget">Target</label><input type="number" id="tTarget" min="1" value="${t.target}">
-        </div>
-      </div>
-    </div>
-    <div class="tbtns">
-      <button class="btn big" id="tPlus">+1</button>
-      <button class="btn" id="tMinus">−1</button>
-      <button class="btn" id="tReset">Reset</button>
-    </div>
-    <div class="muted" style="margin-top:8px">${esc(tasbihPhrase())} · today's total: ${t.daily[today] || 0}</div>
-  </div>`;
-}
-
-// ---------- Quran ----------
-function quranStreak(){
-  let d = todayISO();
-  if(!S.quran.log[d]) d = addDays(d, -1);
-  let n = 0;
-  while(S.quran.log[d]){ n++; d = addDays(d, -1); }
-  return n;
-}
-function quranHTML(){
-  const last = S.quran.last, next = last + 1;
-  const done = !!S.quran.log[todayISO()];
-  const finished = last >= QURAN_TOTAL;
-  const pct = Math.min(last / QURAN_TOTAL, 1);
-  const streak = quranStreak();
-  const q = QUOTES[dayOfYear() % QUOTES.length];
-  return `
-  <div class="card">
-    <div class="head">
-      <div>
-        <div class="k">Daily Quran</div>
-        <div class="big">${finished ? 'Khatam complete 🎉' : 'Next page: '+next}</div>
-        <div class="muted">${last} of ${QURAN_TOTAL} pages · streak ${streak} day${streak===1?'':'s'}</div>
-      </div>
-      ${ringSVG(pct, Math.round(pct*100)+'%', 'var(--gold)')}
-    </div>
-    <div class="row2">
-      <label for="qLast">Pages read so far</label>
-      <span class="spacer"></span>
-      <input type="number" id="qLast" min="0" max="${QURAN_TOTAL}" value="${last}" ${dis()}>
-    </div>
-    <button class="qbtn ${done?'done':''}" id="qMark" ${finished ? 'disabled' : ''}>
-      ${done ? 'Done today ✓ (tap to undo)' : (finished ? 'Khatam complete' : 'Mark page '+next+' as read')}
-    </button>
-    <div class="quote">“${q.t}”<span>${q.r}</span></div>
-  </div>`;
-}
-
-// ---------- Prayers ----------
-function prayersHTML(){
-  const p = S.prayers[todayISO()] || {};
-  const count = PRAYERS.filter(([k])=>p[k]).length;
-  return `
-  <div class="card">
-    <div class="k">Prayers today</div>
-    <div class="prow">
-      ${PRAYERS.map(([k,n])=>`<button class="pbtn ${p[k]?'on':''}" data-prayer="${k}">${n}${p[k]?' ✓':''}</button>`).join('')}
-    </div>
-    <div class="muted" style="margin-top:8px">${count} of 5 done today</div>
-  </div>`;
-}
-
-// ---------- Study planner ----------
-function diffFromStart(){
-  const t = new Date(todayISO()+'T00:00');
-  const s = new Date(S.start+'T00:00');
-  return Math.round((t - s) / 86400000);
-}
-function g9Done(){ return S.days.filter((d,i)=>G9_PLAN[i] && d.g9.done).length; }
-function examText(){
-  if(!S.exam) return 'Set your exam date to start the countdown';
-  const diff = Math.ceil((new Date(S.exam+'T00:00') - new Date(todayISO()+'T00:00')) / 86400000);
-  return diff > 0 ? diff + ' days left' : diff === 0 ? 'Exam is today' : 'Exam has passed';
-}
-function resetWeek(){
-  S.start = todayISO();
-  S.weekly = {chem:'',math:'',bio:'',phys:''};
-  S.weeklyDone = {};
-  S.days = normalizeDays([]);
-  S.fired = {};
-  S.open = {};
-  render(); toast('New week started today');
-}
-function bannerHTML(diff){
-  if(diff <= 6) return '';
-  return `<button class="banner" id="rollWeek" ${dis()}>This plan's week has ended.
-    <small>Tap to start a new week from today (${fmtLong(todayISO())}). This clears study progress.</small></button>`;
-}
-function summaryHTML(todayIdx){
-  const note = todayIdx < 0 ? ' · before this plan starts' : todayIdx > 6 ? ' · after this plan' : ` · Day ${todayIdx+1} of 7`;
-  return `
-  <div class="card summary">
-    <div><div class="k">Today</div><div class="v">${fmtLong(todayISO())}${note}</div></div>
-    <div><div class="k">Exam</div><div class="v">${examText()}</div></div>
-    <div><div class="k">Grade 9 this week</div><div class="v">${g9Done()} / ${G9_TOTAL} sessions done</div></div>
-  </div>`;
-}
-function setupHTML(){
-  return `
-  <details class="setup" id="setup" ${S.setupOpen?'open':''}>
-    <summary>Setup & weekly goals</summary>
-    <div class="inner">
-      <div class="field">
-        <span class="label">Week starts (Day 1)</span>
-        <input type="date" data-h="start" value="${S.start}" ${dis()}>
-        <span class="hint">${fmtLong(S.start)}</span>
-      </div>
-      <div class="field">
-        <span class="label">Exam date</span>
-        <input type="date" data-h="exam" value="${S.exam}" ${dis()}>
-        <span class="hint">${S.exam ? fmtLong(S.exam) : 'Not set yet'}</span>
-      </div>
-      <div class="field">
-        <span class="label">Goal</span>
-        <input data-h="goal" placeholder="e.g. Score 80% in Chemistry" value="${esc(S.goal)}" ${dis()}>
-      </div>
-      <div class="legend">✓ done · ★ priority session</div>
-      <div class="field">
-        <span class="label">Weekly goals</span>
-        ${KEYS.map(k=>`
-          <div class="wrow">
-            <button class="check ${S.weeklyDone[k]?'done':''}" style="--c:${SUBJECTS[k].c}" data-weekly="${k}" aria-label="Weekly goal done" ${dis()}>${S.weeklyDone[k]?'✓':''}</button>
-            <span class="sname" style="--c:${SUBJECTS[k].c}">${SUBJECTS[k].name}</span>
-            <input data-weekly-txt="${k}" placeholder="Goal for this week" value="${esc(S.weekly[k])}" ${dis()}>
-          </div>`).join('')}
-      </div>
-      <div class="field">
-        <span class="label">Exam notes</span>
-        ${KEYS.map(k=>`
-          <div class="field">
-            <span class="sname" style="--c:${SUBJECTS[k].c}">${SUBJECTS[k].name}</span>
-            <textarea rows="2" data-exam="${k}" placeholder="Key topics" ${dis()}>${esc(S.examNotes[k])}</textarea>
-          </div>`).join('')}
-      </div>
-    </div>
-  </details>`;
-}
-function sessRow(i, k){
-  const e = S.days[i][k];
-  const isG9 = k === 'g9';
-  const info = SUBJECTS[isG9 ? G9_PLAN[i] : G12_PLAN[i]];
-  return `
-  <div class="sess">
-    <button class="check ${e.done?'done':''}" style="--c:${info.c}" data-done="${k}" data-di="${i}" aria-label="Mark ${esc(info.name)} done" ${dis()}>${e.done?'✓':''}</button>
-    <span class="sname" style="--c:${info.c}">${svg(info.icon)}${info.name}</span>
-    <input class="min" type="number" inputmode="numeric" min="0" data-d="${k}" data-di="${i}" data-f="min" value="${esc(e.min)}" placeholder="0 min" ${dis()}>
-    <input class="topic" data-d="${k}" data-di="${i}" data-f="topic" value="${esc(e.topic)}" placeholder="${isG9?'Read + practise':'Topic'}" ${dis()}>
-    <button class="star ${e.star?'on':''}" data-star="${k}" data-di="${i}" title="Priority session" aria-label="Priority session" ${dis()}>★</button>
-  </div>`;
-}
-function dayBlock(i, diff, todayIdx){
-  const d = S.days[i];
-  const date = addDays(S.start, i);
-  const hasG12 = !!G12_PLAN[i], hasG9 = !!G9_PLAN[i];
-  const parts = [hasG12 && 'g12', hasG9 && 'g9'].filter(Boolean);
-  const n = parts.filter(k=>d[k].done).length;
-  const pct = parts.length ? (n / parts.length) * 100 : 0;
-  const isToday = i === todayIdx;
-  const isPast = i < diff;
-  const open = S.open[i] !== undefined ? S.open[i] : !isPast;
-  const body = parts.length
-    ? (hasG12 ? `<div class="grp">Grade 12</div>${sessRow(i,'g12')}` : '') +
-      (hasG9 ? `<div class="grp">Grade 9</div>${sessRow(i,'g9')}` : '')
-    : `<div class="rest">Rest day. Use it to catch up or rest.</div>`;
-  return `
-  <details class="day ${isToday?'today':''}" data-day="${i}" ${open?'open':''}>
-    <summary>
-      <div><span class="dname">${dayName(date)}</span><span class="ddate">${fmtLong(date)}</span></div>
-      <div class="meta">${isToday?'<span class="pill">Today</span>':''}<span>${parts.length ? n+'/'+parts.length : 'Rest'}</span></div>
-    </summary>
-    <div class="bar"><i style="width:${pct}%"></i></div>
-    ${body}
-  </details>`;
-}
-function reminderRows(){
-  return Array.from({length:N},(_,i)=>`
-    <div class="rem">
-      <span>Day ${i+1} · ${fmtLong(addDays(S.start,i))}</span>
-      <input type="time" data-rem="${i}" value="${S.reminders[i]||''}">
-    </div>`).join('');
-}
-
+let data=JSON.parse(localStorage.getItem(key)||'{}');
+function id(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayData(d){let k=id(d);if(!data[k])data[k]=seed.map((x,i)=>({id:k+'-'+i,cat:x[0],name:x[1],time:x[2],detail:x[3],done:false}));return data[k]}
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function same(a,b){return id(a)===id(b)}
+function fmt(d,opt={weekday:'long',month:'long',day:'numeric'}){return d.toLocaleDateString('en-US',opt)}
+function shift(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
+function weekStart(d){let x=new Date(d);x.setDate(x.getDate()-x.getDay());return x}
+function monthStart(d){return new Date(d.getFullYear(),d.getMonth(),1)}
+function allTasks(){return Object.values(data).flat()}
 function render(){
-  const diff = diffFromStart();
-  const todayIdx = diff >= 0 && diff <= 6 ? diff : -1;
-  $('#lock').textContent = S.lock ? 'Unlock editing' : 'Lock editing';
-  $('#lock').classList.toggle('on', S.lock);
-  $('#gear').classList.toggle('on', $('#panel').classList.contains('open'));
-  $('#qTime').value = S.quranTime;
-  $('#reminders').innerHTML = reminderRows();
-  $('#content').innerHTML =
-    tasbihHTML() +
-    quranHTML() +
-    prayersHTML() +
-    bannerHTML(diff) +
-    summaryHTML(todayIdx) +
-    setupHTML() +
-    S.days.map((_,i)=>dayBlock(i, diff, todayIdx)).join('');
-  save();
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ ['daily','weekly','monthly'].forEach(v=>document.getElementById(v+'View').hidden=view!==v);
+ let tasks=dayData(selected), done=tasks.filter(t=>t.done).length;
+ document.getElementById('periodTitle').textContent=fmt(selected);
+ document.getElementById('periodSub').textContent=view==='daily'?'Your plan for the day':view==='weekly'?'Week of '+fmt(weekStart(selected),{month:'short',day:'numeric'}):'Choose a date in the calendar';
+ document.getElementById('taskList').innerHTML=tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} aria-label="Complete ${esc(t.name)}" onchange="toggle('${t.id}')"><div style="flex:1"><div class="taskname">${esc(t.name)}</div><div class="detail">${esc(t.cat)} · ${esc(t.detail||'')}</div></div><div class="time">${esc(t.time||'')}</div><button class="light" title="Delete task" onclick="removeTask('${t.id}')">×</button></div>`).join('')||'<p class="muted">No tasks yet. Add one below.</p>';
+ document.getElementById('dayCount').textContent=done+' / '+tasks.length+' done';document.getElementById('dayBar').style.width=(tasks.length?done/tasks.length*100:0)+'%';
+ renderWeek();renderMonth();
+ let all=allTasks(), ad=all.filter(t=>t.done).length,p=all.length?Math.round(ad/all.length*100):0;
+ document.getElementById('overallPct').textContent=p+'%';document.getElementById('overallBar').style.width=p+'%';document.getElementById('overallText').textContent=ad+' completed out of '+all.length+' planned tasks saved on this device.';
 }
-
-// ---------- Settings ----------
-$('#gear').onclick = ()=>{
-  $('#panel').classList.toggle('open');
-  $('#gear').classList.toggle('on', $('#panel').classList.contains('open'));
-};
-$('#saveNow').onclick = ()=>{
-  const ok = save();
-  $('#savedMsg').textContent = ok ? 'Saved on this device ✓ ' + new Date().toLocaleTimeString() : 'Could not save (storage blocked)';
-  toast(ok ? 'Saved' : 'Save failed');
-};
-$('#exportBtn').onclick = ()=>{
-  const blob = new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'study-planner-backup-'+todayISO()+'.json';
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  toast('Backup downloaded');
-};
-$('#importBtn').onclick = ()=> $('#importFile').click();
-$('#importFile').onchange = e=>{
-  const f = e.target.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = ()=>{
-    try{
-      S = hydrate(JSON.parse(r.result));
-      render(); toast('Backup restored');
-    }catch(err){ toast('Invalid backup file'); }
-  };
-  r.readAsText(f);
-};
-$('#printBtn').onclick = ()=> window.print();
-$('#newWeek').onclick = ()=>{
-  if(!confirm('Start a new week from today? Study progress will be cleared. Quran, tasbih, prayers, exam date and notes are kept.')) return;
-  resetWeek();
-};
-$('#notifyBtn').onclick = async ()=>{
-  if(!('Notification' in window)){ toast('Notifications not supported here'); return; }
-  const p = await Notification.requestPermission();
-  toast(p==='granted' ? 'Notifications on' : 'Notifications blocked');
-};
-$('#qTime').addEventListener('change', e=>{
-  S.quranTime = e.target.value;
-  save();
-  toast(S.quranTime ? 'Quran reminder set for '+S.quranTime : 'Quran reminder off');
-});
-$('#reminders').addEventListener('change', e=>{
-  const i = e.target.dataset.rem;
-  if(i===undefined) return;
-  if(e.target.value) S.reminders[i] = e.target.value; else delete S.reminders[i];
-  render();
-});
-$('#lock').onclick = ()=>{ S.lock = !S.lock; render(); };
-
-function notify(msg){
-  if('Notification' in window && Notification.permission==='granted'){
-    new Notification('Study Planner', {body: msg});
-  }
-  toast(msg);
+function renderWeek(){
+ let s=weekStart(selected),grid=document.getElementById('weekGrid'),total=0,done=0;
+ grid.innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i)=>{let d=shift(s,i),ts=dayData(d),dn=ts.filter(t=>t.done).length;total+=ts.length;done+=dn;return `<button class="day ${same(d,selected)?'selected':''}" onclick="pick('${id(d)}')"><strong>${n}</strong><br>${d.getDate()}<small>${dn}/${ts.length} done</small>${ts.length?'<span class="dot"></span>':''}</button>`}).join('');
+ document.getElementById('weekDone').textContent=done;document.getElementById('weekLeft').textContent=total-done;let p=total?Math.round(done/total*100):0;document.getElementById('weekPct').textContent=p+'%';document.getElementById('weekBar').style.width=p+'%';
 }
-function checkReminders(){
-  const now = new Date();
-  const hhmm = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  const today = todayISO();
-  if(S.quranTime && S.quranTime === hhmm && !S.quran.log[today] && !S.fired['quran-'+today]){
-    S.fired['quran-'+today] = true; save();
-    notify(`Time for today's Quran page (page ${S.quran.last+1}).`);
-  }
-  const idx = diffFromStart();
-  if(idx < 0 || idx > 6) return;
-  if(!S.reminders[idx] || S.reminders[idx] !== hhmm) return;
-  const key = today+'-'+idx;
-  if(S.fired[key]) return;
-  S.fired[key] = true; save();
-  notify(`Day ${idx+1}: time to study!`);
+function renderMonth(){
+ let first=monthStart(selected),month=first.getMonth(),year=first.getFullYear(),days=new Date(year,month+1,0).getDate(),grid=document.getElementById('monthGrid');
+ document.getElementById('monthTitle').textContent=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ let s=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="muted" style="text-align:center;font-size:11px">${x}</div>`).join('');
+ for(let i=0;i<first.getDay();i++)s+='<div class="monthcell blank"></div>';
+ for(let n=1;n<=days;n++){let d=new Date(year,month,n),ts=dayData(d);s+=`<button class="monthcell ${same(d,selected)?'selected':''}" onclick="pick('${id(d)}')">${n}${ts.length?'<br><span class="dot"></span>':''}</button>`}
+ grid.innerHTML=s;
 }
-setInterval(checkReminders, 30000);
-
-// ---------- Clicks ----------
-$('#content').addEventListener('click', e=>{
-  const t = e.target.closest('button');
-  if(!t || t.disabled) return;
-  const today = todayISO();
-
-  // Tasbih
-  if(t.id === 'tPlus'){
-    S.tasbih.count++;
-    S.tasbih.daily[today] = (S.tasbih.daily[today] || 0) + 1;
-    if(S.tasbih.count === S.tasbih.target) toast('Target reached: '+S.tasbih.target+' ✓');
-    render(); return;
-  }
-  if(t.id === 'tMinus'){ S.tasbih.count = Math.max(0, S.tasbih.count - 1); render(); return; }
-  if(t.id === 'tReset'){ S.tasbih.count = 0; render(); return; }
-
-  // Quran
-  if(t.id === 'qMark'){
-    if(S.quran.log[today]){
-      S.quran.last = Math.max(0, S.quran.last - 1);
-      delete S.quran.log[today];
-      toast('Undone. Page '+(S.quran.last+1)+' is next.');
-    } else if(S.quran.last < QURAN_TOTAL){
-      S.quran.last++;
-      S.quran.log[today] = S.quran.last;
-      toast(MILESTONES.includes(S.quran.last) ? `Milestone: ${S.quran.last} pages read! 🌙` : `Page ${S.quran.last} read ✓`);
-    }
-    render(); return;
-  }
-
-  // Prayers
-  if(t.dataset.prayer){
-    const p = S.prayers[today] = S.prayers[today] || {};
-    p[t.dataset.prayer] = !p[t.dataset.prayer];
-    render(); return;
-  }
-
-  // Study planner (locked when editing is locked)
-  if(S.lock) return;
-  if(t.id === 'rollWeek'){
-    if(confirm('Start a new week from today? Study progress will be cleared.')) resetWeek();
-    return;
-  }
-  if(t.dataset.done){ const x=S.days[+t.dataset.di][t.dataset.done]; x.done=!x.done; }
-  else if(t.dataset.star){ const x=S.days[+t.dataset.di][t.dataset.star]; x.star=!x.star; }
-  else if(t.dataset.weekly){ S.weeklyDone[t.dataset.weekly]=!S.weeklyDone[t.dataset.weekly]; }
-  else return;
-  render();
-});
-
-// Typing in study fields: save without re-rendering so the keyboard stays open
-$('#content').addEventListener('input', e=>{
-  const t = e.target;
-  if(t.dataset.d){ S.days[+t.dataset.di][t.dataset.d][t.dataset.f] = t.value; }
-  else if(t.dataset.weeklyTxt){ S.weekly[t.dataset.weeklyTxt] = t.value; }
-  else if(t.dataset.exam){ S.examNotes[t.dataset.exam] = t.value; }
-  else if(t.dataset.h && t.type!=='date'){ S[t.dataset.h] = t.value; }
-  save();
-});
-
-// Choices and numbers: apply and re-render
-$('#content').addEventListener('change', e=>{
-  const t = e.target;
-  if(t.id === 'qLast'){ S.quran.last = clampInt(t.value, 0, QURAN_TOTAL); render(); return; }
-  if(t.id === 'tCount'){ S.tasbih.count = clampInt(t.value, 0, 999999); render(); return; }
-  if(t.id === 'tTarget'){ S.tasbih.target = clampInt(t.value, 1, 99999); render(); return; }
-  if(t.id === 'tPhrase'){ S.tasbih.phrase = t.value; render(); return; }
-  if(t.id === 'tCustom'){ S.tasbih.custom = t.value; render(); return; }
-  if(t.dataset.h && t.type==='date'){
-    S[t.dataset.h] = t.value || todayISO();
-    render();
-  }
-});
-
-$('#content').addEventListener('toggle', e=>{
-  const el = e.target;
-  if(el.matches('details.setup')){ S.setupOpen = el.open; }
-  else if(el.matches('details.day')){ S.open[el.dataset.day] = el.open; }
-  save();
-}, true);
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
-
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggle(tid){let t=dayData(selected).find(x=>x.id===tid);if(t){t.done=!t.done;save()}}
+function removeTask(tid){let a=dayData(selected);data[id(selected)]=a.filter(t=>t.id!==tid);save()}
+function pick(k){selected=new Date(k+'T12:00:00');render()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+document.getElementById('prev').onclick=()=>{selected=shift(selected,view==='monthly'?-new Date(selected.getFullYear(),selected.getMonth()+1,0).getDate():view==='weekly'?-7:-1);render()};
+document.getElementById('next').onclick=()=>{selected=shift(selected,view==='monthly'?new Date(selected.getFullYear(),selected.getMonth()+1,0).getDate():view==='weekly'?7:1);render()};
+document.getElementById('today').onclick=()=>{selected=new Date(2027,0,1);render()};
+document.getElementById('monthJump').onclick=()=>{selected=new Date(selected.getFullYear(),selected.getMonth()===0?1:0,1);render()};
+document.getElementById('editSelected').onclick=()=>{view='daily';render()};
+document.getElementById('monthOpen').onclick=()=>{view='daily';render()};
+document.getElementById('addTask').onclick=()=>{let name=document.getElementById('newName').value.trim();if(!name){alert('Please enter a task name.');return}let a=dayData(selected);a.push({id:id(selected)+'-'+Date.now(),cat:document.getElementById('newCategory').value,name,time:document.getElementById('newTime').value.trim(),detail:document.getElementById('newDetail').value.trim(),done:false});document.getElementById('newName').value='';document.getElementById('newTime').value='';document.getElementById('newDetail').value='';save()};
 render();
 </script>
-</body>
-</html>
+</body></html>
