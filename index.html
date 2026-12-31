@@ -1,78 +1,150 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4f2acb"><link rel="manifest" href="manifest.webmanifest">
-<title>My 2027 Life Planner</title>
-<style>
-:root{--purple:#4f2acb;--deep:#32158d;--bg:#f5f4fb;--card:#fff;--ink:#20213a;--muted:#77798d;--line:#e9e6f2;--green:#159653;--soft:#eeeaff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}body.dark{--bg:#171525;--card:#242137;--ink:#f4f1ff;--muted:#b9b4cb;--line:#3a3551;--soft:#373052}
-header{background:linear-gradient(135deg,#32158d,#6745e5);color:#fff;padding:20px 18px 24px;border-radius:0 0 26px 26px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:21px;font-weight:850}.sub{font-size:13px;opacity:.88;margin-top:4px}.hello{margin-top:18px;font-weight:750;font-size:19px}.tagline{font-size:13px;opacity:.9}
-main{max-width:760px;margin:auto;padding:14px 13px 90px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{border:1px solid var(--line);border-radius:17px;padding:17px 13px;text-align:left;min-height:112px;background:var(--card);color:var(--ink);box-shadow:0 3px 12px #21144b0a}.tile .emoji{font-size:27px}.tile b{display:block;margin-top:7px;font-size:16px}.tile small{color:var(--muted)}.tile.blue{background:#e8f1ff;color:#18244a}.tile.green{background:#e8f8ef;color:#183b2b}.tile.violet{background:#f0eaff;color:#30205e}.tile.orange{background:#fff1e4;color:#573316}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #21144b08}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.muted{color:var(--muted);font-size:13px}h2{font-size:18px;margin:2px 0 12px}h3{font-size:15px;margin:0 0 9px}.back{border:0;background:var(--soft);color:var(--deep);border-radius:10px;padding:9px 13px;font-weight:750}.primary{border:0;background:var(--purple);color:#fff;border-radius:12px;padding:12px 15px;font-weight:750}.pill{background:var(--soft);color:var(--deep);padding:5px 9px;border-radius:30px;font-size:12px;font-weight:750}.grade{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:13px;text-align:left;color:var(--ink);margin:8px 0}.grade .num{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:850;font-size:20px;background:var(--green)}.grade:nth-of-type(3) .num{background:#2878df}.grade:nth-of-type(4) .num{background:#7a3bd1}.grade:nth-of-type(5) .num{background:#ed8b20}.grade b{display:block}.grade small{color:var(--muted)}.subject{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.subject:last-child{border:0}.subicon{width:39px;height:39px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:21px}.subject button{margin-left:auto}.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--green);margin-top:2px}.task.done b{text-decoration:line-through;color:var(--muted)}.taskbody{flex:1}.task b{font-size:14px}.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.tasktime{font-size:12px;color:var(--deep);font-weight:750}.progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#159653,#55ca83);width:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--soft);padding:10px;border-radius:12px}.stat b{display:block;font-size:19px;color:var(--deep)}.stat small{font-size:11px;color:var(--muted)}
-input[type=text],input[type=number],select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}.form{display:grid;gap:8px}.form.two{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px max(8px,env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:none;color:var(--muted);font-size:11px;font-weight:700;display:grid;gap:2px;justify-items:center}.bottom button span{font-size:20px}.bottom button.active{color:var(--purple)}.hide{display:none!important}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.date{border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:9px 1px;font-size:12px}.date.sel{border:2px solid var(--purple);background:var(--soft)}.date .dot{display:block;color:var(--green);font-size:9px}.prayer{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.prayer:last-child{border:0}.prayer input{width:19px;height:19px;accent-color:var(--green)}.foot{text-align:center;color:var(--muted);font-size:11px;padding:16px}
-</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6c4bff">
+  <title>My 2027 Life Planner</title>
+  <style>
+    :root{--purple:#6c4bff;--purple-dark:#5136d9;--bg:#f4f5fb;--card:#fff;--text:#202235;--muted:#73758a;--line:#e8e8f1;--green:#15966b;--shadow:0 8px 28px rgba(36,30,90,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+    button{font:inherit;cursor:pointer}.app{max-width:850px;margin:auto;min-height:100vh;padding:18px}
+    header{background:linear-gradient(135deg,#6c4bff,#8c70ff);color:white;padding:24px;border-radius:24px;box-shadow:var(--shadow)}
+    header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:25px;margin:10px 0 5px}header p{margin:0;color:#eee9ff;font-size:14px}
+    .year{background:#ffffff25;border:1px solid #ffffff55;border-radius:30px;padding:8px 12px;font-size:13px}
+    .section-title{font-size:18px;margin:24px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .tile,.panel,.subject{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
+    .tile{min-height:116px;text-align:left;border:1px solid var(--line);color:var(--text)}.tile .emoji{font-size:26px}.tile strong{display:block;margin:10px 0 4px;font-size:16px}.tile small{color:var(--muted)}
+    .tile:hover,.subject:hover{border-color:#c8bcff}.back{border:0;background:#eeeaff;color:var(--purple-dark);border-radius:12px;padding:9px 13px;font-weight:700;margin-bottom:14px}
+    .muted{color:var(--muted)}.grade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.grade{padding:18px;border-radius:16px;border:1px solid var(--line);background:white;text-align:left;color:var(--text)}
+    .grade b{font-size:20px;display:block;margin-bottom:5px}.subject-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .subject{cursor:pointer}.subject .emoji{font-size:24px}.subject h3{font-size:16px;margin:9px 0 5px}.subject p{font-size:12px;color:var(--muted);margin:0 0 12px}
+    .bar{height:8px;background:#eeedf5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--purple);width:0}
+    .progress-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin:8px 0}
+    .unit{background:white;border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}.unit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px}
+    .unit-head strong{font-size:15px}.unit-head small{display:block;color:var(--muted);margin-top:4px}.unit-body{padding:0 14px 14px;border-top:1px solid var(--line)}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.check{display:flex;align-items:center;gap:8px;font-size:13px;color:#45465a}
+    input[type=checkbox]{accent-color:var(--purple);width:17px;height:17px;flex:none}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:12px;padding:10px 13px;background:var(--purple);color:white;font-weight:700}.btn.secondary{background:#eeeaff;color:var(--purple-dark)}.btn.danger{background:#fff0f0;color:#b33}
+    .hidden{display:none!important}.pill{font-size:11px;background:#f0edff;color:var(--purple-dark);padding:5px 8px;border-radius:20px}
+    .empty-note{font-size:13px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 5px}
+    @media(max-width:520px){.app{padding:12px}.subject-list{grid-template-columns:1fr}.checks{grid-template-columns:1fr 1fr}header{padding:20px}.tile{min-height:105px}}
+  </style>
+</head>
 <body>
-<header><div class="top"><div><div class="brand">🌙 My 2027 Life Planner</div><div class="sub">Study with purpose. Build steady habits.</div></div><button class="back" onclick="openPage('settings')">⚙️</button></div><div class="hello">Assalamu Alaikum!</div><div class="tagline">A new year. Better habits. Stronger faith.</div></header>
-<main>
-<section id="home">
- <div class="grid">
-  <button class="tile blue" onclick="openPage('education')"><span class="emoji">🎓</span><b>Education</b><small>Grades 9–12 →</small></button>
-  <button class="tile green" onclick="openPage('quran')"><span class="emoji">📗</span><b>Qur'an</b><small>Read & memorize →</small></button>
-  <button class="tile violet" onclick="openPage('worship')"><span class="emoji">🕌</span><b>Worship</b><small>Prayers & dhikr →</small></button>
-  <button class="tile orange" onclick="openPage('personal')"><span class="emoji">🎯</span><b>Personal</b><small>Habits & goals →</small></button>
- </div>
- <div class="card"><div class="row"><h2>Today's Progress</h2><span class="pill" id="homePercent">0%</span></div><div class="progress"><span id="homeBar"></span></div><p class="muted" id="homeCount">0 completed · 0 remaining</p></div>
- <div class="card"><div class="row"><h2>Today's plan</h2><button class="back" onclick="openPage('plan')">View plan →</button></div><div id="homeTasks"></div></div>
-</section>
-<section id="education" class="hide"><div class="row"><button class="back" onclick="openPage('home')">← Home</button><span class="pill">Education</span></div><div class="card"><h2>Choose your grade</h2><p class="muted">Open a grade to see its subjects and lesson checklist.</p><div id="grades"></div></div></section>
-<section id="grade" class="hide"><div class="row"><button class="back" onclick="openPage('education')">← Grades</button><span class="pill" id="gradeLabel">Grade 9</span></div><div class="card"><h2 id="gradeHeading">Grade 9 subjects</h2><div class="progress"><span id="gradeBar"></span></div><p class="muted" id="gradeProgress"></p><div id="subjects"></div></div><div class="card"><h3>Add a subject</h3><div class="form two"><input id="subjectName" class="wide" placeholder="Subject name"><button class="primary wide" onclick="addSubject()">Add subject</button></div></div></section>
-<section id="subject" class="hide"><div class="row"><button class="back" onclick="openPage('grade')">← Subjects</button><span class="pill" id="subjectLabel"></span></div><div class="card"><h2 id="subjectHeading"></h2><p class="muted">Add your actual chapters and pages from your textbook or notes.</p><div id="lessons"></div></div><div class="card"><h3>Add a lesson</h3><div class="form"><input id="lessonName" placeholder="Lesson or chapter name"><input id="lessonDetail" placeholder="Pages or practice task"><button class="primary" onclick="addLesson()">Add lesson</button></div></div></section>
-<section id="quran" class="hide"><div class="row"><button class="back" onclick="openPage('home')">← Home</button><span class="pill">Qur'an</span></div><div class="card"><h2>📖 Three-Juz reading target</h2><p class="muted">Track reading separately from memorization.</p><div class="stats"><div class="stat"><b id="readPages">0</b><small>Pages read</small></div><div class="stat"><b>60</b><small>Example target pages</small></div><div class="stat"><b id="readPct">0%</b><small>Progress</small></div></div><div class="progress" style="margin-top:12px"><span id="readBar"></span></div><div class="form two" style="margin-top:12px"><input id="pagesInput" type="number" min="1" placeholder="Pages read"><button class="primary" onclick="addPages()">Add pages</button></div></div>
- <div class="card"><h2>⭐ Memorization</h2><div id="memorTasks"></div><div class="form"><input id="memorInput" placeholder="Surah / verses to memorize"><button class="primary" onclick="addQTask('memor')">Add memorization task</button></div></div>
- <div class="card"><h2>🔄 Revision</h2><div id="revisionTasks"></div><div class="form"><input id="revisionInput" placeholder="What will you revise?"><button class="primary" onclick="addQTask('revision')">Add revision task</button></div></div></section>
-<section id="worship" class="hide"><div class="row"><button class="back" onclick="openPage('home')">← Home</button><span class="pill">Worship</span></div><div class="card"><h2>🕌 Five daily prayers</h2><div id="prayers"></div></div><div class="card"><h2>Dhikr & remembrance</h2><div id="dhikr"></div><div class="row" style="margin-top:12px"><button class="back" onclick="counter(-1)">−</button><strong id="dhikrCount">0</strong><button class="primary" onclick="counter(1)">+ Dhikr</button><button class="back" onclick="resetCounter()">Reset</button></div></div></section>
-<section id="plan" class="hide"><div class="row"><button class="back" onclick="openPage('home')">← Home</button><span class="pill">Study plan</span></div><div class="card"><div class="row"><button class="back" onclick="moveDay(-1)">‹</button><div style="text-align:center"><h2 id="planDate"></h2><span class="muted">Daily checklist</span></div><button class="back" onclick="moveDay(1)">›</button></div><div id="planTasks"></div></div><div class="card"><h3>Add a task</h3><div class="form"><input id="taskTitle" placeholder="What will you do?"><select id="taskCat"><option>Grade 12</option><option>Grade 11</option><option>Grade 10</option><option>Grade 9</option><option>Qur'an</option><option>Worship</option><option>Personal</option></select><input id="taskTime" placeholder="Time"><button class="primary" onclick="addPlanTask()">Add task</button></div></div></section>
-<section id="calendar" class="hide"><div class="row"><button class="back" onclick="openPage('home')">← Home</button><span class="pill">Calendar</span></div><div class="card"><div class="row"><button class="back" onclick="moveMonth(-1)">‹</button><h2 id="monthName"></h2><button class="back" onclick="moveMonth(1)">›</button></div><div class="calendar" id="calendarGrid"></div><p class="muted">Select a date to view its daily plan.</p><button class="primary" onclick="openPage('plan')">Open selected day</button></div></section>
-<section id="personal" class="hide"><div class="row"><button class="back" onclick="openPage('home')">← Home</button><span class="pill">Personal</span></div><div class="card"><h2>Daily habits</h2><div id="habits"></div><div class="form"><input id="habitInput" placeholder="Add a habit"><button class="primary" onclick="addHabit()">Add habit</button></div></div><div class="card"><h2>Social media goal</h2><p class="muted">Choose a realistic daily limit and track it.</p><input id="socialLimit" type="number" min="0" placeholder="Daily limit in minutes" onchange="saveSettings()"></div></section>
-<section id="settings" class="hide"><div class="row"><button class="back" onclick="openPage('home')">← Home</button><span class="pill">Settings</span></div><div class="card"><h2>Settings</h2><div class="task"><label><input type="checkbox" id="darkToggle" onchange="toggleDark()"> Dark mode</label></div><div class="task"><label><input type="checkbox" id="ramadanToggle" onchange="saveSettings()"> Ramadan mode</label></div><p class="muted">Ramadan mode is a planning preference; adjust your own study blocks and rest according to energy and local prayer times.</p></div></section>
-</main>
-<nav class="bottom"><button class="active" data-page="home" onclick="openPage('home')"><span>⌂</span>Home</button><button data-page="education" onclick="openPage('education')"><span>🎓</span>Study</button><button data-page="quran" onclick="openPage('quran')"><span>📖</span>Qur'an</button><button data-page="worship" onclick="openPage('worship')"><span>☪</span>Dhikr</button><button data-page="calendar" onclick="openPage('calendar')"><span>▦</span>More</button></nav>
+<div class="app">
+  <header>
+    <div class="top"><span>🌱 YOUR YEAR, YOUR PROGRESS</span><span class="year">2027 PLANNER</span></div>
+    <h1>My 2027 Life Planner</h1>
+    <p>Learn consistently, build good habits, and track your progress.</p>
+  </header>
+
+  <main id="home">
+    <h2 class="section-title">Choose your space</h2>
+    <div class="grid">
+      <button class="tile" onclick="openEducation()"><span class="emoji">🎓</span><strong>Education</strong><small>Grades 9–12 · 4 science subjects</small></button>
+      <button class="tile" onclick="showSimple('Qur’an','📖','Track reading, memorisation, and revision here.')"><span class="emoji">📖</span><strong>Qur’an</strong><small>Reading and memorisation</small></button>
+      <button class="tile" onclick="showSimple('Worship','🕌','Track your daily prayers and dhikr here.')"><span class="emoji">🕌</span><strong>Worship</strong><small>Prayer and daily remembrance</small></button>
+      <button class="tile" onclick="showSimple('Personal','🌿','Track your routines and personal goals here.')"><span class="emoji">🌿</span><strong>Personal</strong><small>Habits and self-development</small></button>
+    </div>
+    <h2 class="section-title">Education setup</h2>
+    <div class="panel"><b>Four subjects in every grade</b><p class="empty-note">Mathematics, Physics, Chemistry, and Biology. Each subject starts with 7 units. If a subject has only 6 units, you can remove Unit 7. You can also add units when needed.</p></div>
+  </main>
+
+  <section id="education" class="hidden">
+    <button class="back" onclick="goHome()">← Home</button>
+    <h2 class="section-title">🎓 Education</h2>
+    <p class="muted">Choose a grade to open its four subjects.</p>
+    <div class="grade-grid" id="grades"></div>
+  </section>
+
+  <section id="subjects" class="hidden">
+    <button class="back" onclick="openEducation()">← Grades</button>
+    <h2 class="section-title" id="gradeTitle">Grade</h2>
+    <p class="muted">Choose a subject to see its units and checklist.</p>
+    <div class="subject-list" id="subjectList"></div>
+  </section>
+
+  <section id="unitView" class="hidden">
+    <button class="back" onclick="backToSubjects()">← Subjects</button>
+    <h2 class="section-title" id="subjectTitle">Subject</h2>
+    <div class="panel">
+      <div class="progress-line"><b>Overall subject progress</b><b id="subjectPercent">0%</b></div>
+      <div class="bar"><span id="subjectBar"></span></div>
+      <p class="empty-note">Tick each item when you finish it. Your progress is saved automatically on this device.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="addUnit()">＋ Add unit</button>
+      <button class="btn secondary" onclick="renameSubject()">Rename subject</button>
+    </div>
+    <div id="units"></div>
+  </section>
+
+  <section id="simple" class="hidden">
+    <button class="back" onclick="goHome()">← Home</button>
+    <h2 class="section-title" id="simpleTitle"></h2>
+    <div class="panel"><p id="simpleText" class="empty-note"></p><p class="empty-note">This section is a placeholder for the next build. Your Education tracker is ready to use.</p></div>
+  </section>
+  <div class="footer">Your progress is stored in this browser. Use the same browser and device to keep your checklist.</div>
+</div>
+
 <script>
-const KEY='my-2027-life-planner-full-v1';let state=JSON.parse(localStorage.getItem(KEY)||'{}');state.tasks ||= {};state.grades ||= {};state.quran ||= {pages:0,memor:[],revision:[]};state.prayers ||= {};state.dhikr ||= {};state.habits ||= ['Read Qur’an','Morning adhkar','Evening adhkar','Limit social media'];state.settings ||= {};
-let selectedDate='2027-01-01',selectedGrade=9,selectedSubject='',month=new Date(2027,0,1);
-const defaults={9:['Mathematics','English','Physics','Chemistry','Biology','Civics','History','Geography'],10:['Mathematics','English','Physics','Chemistry','Biology','Civics','History','Geography'],11:['Mathematics','English','Physics','Chemistry','Biology'],12:['Mathematics','English','Physics','Chemistry','Biology']};
-const seedTasks=[['Grade 12','Focused study','2:00–3:15 PM'],['Grade 12','Practice questions','3:15–4:00 PM'],['Grade 9','Foundation lesson','7:00–7:45 PM'],['Qur’an','Reading portion','After a prayer'],['Worship','Prayers and dhikr','Throughout day']];
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function tasks(){if(!state.tasks[selectedDate])state.tasks[selectedDate]=seedTasks.map((x,i)=>({id:selectedDate+i,cat:x[0],name:x[1],time:x[2],done:false}));return state.tasks[selectedDate]}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openPage(p){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hide'));document.getElementById(p).classList.remove('hide');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
-function toggleTask(id){let t=tasks().find(x=>x.id===id);if(t)t.done=!t.done;save()}
-function renderTasks(target,arr){document.getElementById(target).innerHTML=arr.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="taskbody"><b>${esc(t.name)}</b><small>${esc(t.cat||'')} ${t.detail?'· '+esc(t.detail):''}</small></div><span class="tasktime">${esc(t.time||'')}</span></div>`).join('')||'<p class="muted">No tasks yet.</p>'}
-function render(){let a=tasks(),done=a.filter(x=>x.done).length,p=a.length?Math.round(done/a.length*100):0;document.getElementById('homePercent').textContent=p+'%';document.getElementById('homeBar').style.width=p+'%';document.getElementById('homeCount').textContent=done+' completed · '+(a.length-done)+' remaining';renderTasks('homeTasks',a.slice(0,3));renderTasks('planTasks',a);document.getElementById('planDate').textContent=new Date(selectedDate+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
- document.getElementById('grades').innerHTML=[9,10,11,12].map(g=>`<button class="grade" onclick="openGrade(${g})"><span class="num">${g}</span><span><b>Grade ${g}</b><small>${g===9?'Foundations':g===10?'Build knowledge':g===11?'Advanced study':'Exit-exam preparation'}</small></span><span style="margin-left:auto">›</span></button>`).join('');
- renderGrade();renderSubject();renderQuran();renderWorship();renderCalendar();renderPersonal();document.getElementById('darkToggle').checked=!!state.settings.dark;document.getElementById('ramadanToggle').checked=!!state.settings.ramadan;document.getElementById('socialLimit').value=state.settings.social||'';document.body.classList.toggle('dark',!!state.settings.dark)}
-function openGrade(g){selectedGrade=g;openPage('grade')}
-function gradeSubjects(){state.grades[selectedGrade] ||= {};return state.grades[selectedGrade]}
-function renderGrade(){let gs=gradeSubjects(),names=[...new Set([...(defaults[selectedGrade]||[]),...Object.keys(gs)])],all=names.flatMap(n=>gs[n]||[]),dn=all.filter(x=>x.done).length,p=all.length?Math.round(dn/all.length*100):0;document.getElementById('gradeLabel').textContent='Grade '+selectedGrade;document.getElementById('gradeHeading').textContent='Grade '+selectedGrade+' subjects';document.getElementById('gradeProgress').textContent=dn+' / '+all.length+' lessons completed';document.getElementById('gradeBar').style.width=p+'%';document.getElementById('subjects').innerHTML=names.map((n,i)=>`<div class="subject"><span class="subicon">${['∑','⚛','🌿','⚗','🌐'][i%5]}</span><div style="flex:1"><b>${esc(n)}</b><small class="muted">${(gs[n]||[]).filter(x=>x.done).length} / ${(gs[n]||[]).length} lessons done</small></div><button class="back" onclick="openSubject('${esc(n)}')">Open →</button></div>`).join('')}
-function openSubject(n){selectedSubject=n;openPage('subject')}
-function renderSubject(){document.getElementById('subjectLabel').textContent='Grade '+selectedGrade;document.getElementById('subjectHeading').textContent=selectedSubject;let l=gradeSubjects()[selectedSubject]||[];document.getElementById('lessons').innerHTML=l.map((x,i)=>`<div class="task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleLesson(${i})"><div class="taskbody"><b>${esc(x.name)}</b><small>${esc(x.detail||'')}</small></div></div>`).join('')||'<p class="muted">No lessons added yet. Add your first chapter below.</p>'}
-function addSubject(){let n=document.getElementById('subjectName').value.trim();if(!n)return;gradeSubjects()[n]||=[];document.getElementById('subjectName').value='';save()}
-function addLesson(){let n=document.getElementById('lessonName').value.trim();if(!n)return;(gradeSubjects()[selectedSubject]||=[]).push({name:n,detail:document.getElementById('lessonDetail').value.trim(),done:false});document.getElementById('lessonName').value='';document.getElementById('lessonDetail').value='';save()}
-function toggleLesson(i){gradeSubjects()[selectedSubject][i].done=!gradeSubjects()[selectedSubject][i].done;save()}
-function renderQuran(){document.getElementById('readPages').textContent=state.quran.pages;let p=Math.min(100,Math.round(state.quran.pages/60*100));document.getElementById('readPct').textContent=p+'%';document.getElementById('readBar').style.width=p+'%';['memor','revision'].forEach(k=>document.getElementById(k+'Tasks').innerHTML=state.quran[k].map((x,i)=>`<div class="task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="qToggle('${k}',${i})"><div class="taskbody"><b>${esc(x.name)}</b></div></div>`).join('')||'<p class="muted">Add your first task.</p>')}
-function addPages(){let n=Number(document.getElementById('pagesInput').value);if(n>0){state.quran.pages+=n;document.getElementById('pagesInput').value='';save()}}
-function addQTask(k){let el=document.getElementById(k+'Input'),n=el.value.trim();if(n){state.quran[k].push({name:n,done:false});el.value='';save()}}
-function qToggle(k,i){state.quran[k][i].done=!state.quran[k][i].done;save()}
-const prayerNames=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-function renderWorship(){document.getElementById('prayers').innerHTML=prayerNames.map(n=>`<label class="prayer"><input type="checkbox" ${state.prayers[selectedDate+n]?'checked':''} onchange="state.prayers['${selectedDate+n}']=this.checked;save()"><b>${n}</b><span class="muted" style="margin-left:auto">${state.prayers[selectedDate+n]?'Done':'Mark'}</span></label>`).join('');let dh=['Morning adhkar','Evening adhkar','After-prayer dhikr'];document.getElementById('dhikr').innerHTML=dh.map(n=>`<label class="prayer"><input type="checkbox" ${state.dhikr[selectedDate+n]?'checked':''} onchange="state.dhikr['${selectedDate+n}']=this.checked;save()">${n}</label>`).join('');document.getElementById('dhikrCount').textContent=state.dhikr.count||0}
-function counter(n){state.dhikr.count=Math.max(0,(state.dhikr.count||0)+n);save()}function resetCounter(){state.dhikr.count=0;save()}
-function addPlanTask(){let n=document.getElementById('taskTitle').value.trim();if(!n)return;tasks().push({id:selectedDate+Date.now(),cat:document.getElementById('taskCat').value,name:n,time:document.getElementById('taskTime').value,done:false});document.getElementById('taskTitle').value='';document.getElementById('taskTime').value='';save()}
-function moveDay(n){let d=new Date(selectedDate+'T12:00:00');d.setDate(d.getDate()+n);selectedDate=d.toISOString().slice(0,10);save()}
-function moveMonth(n){month.setMonth(month.getMonth()+n);renderCalendar()}
-function renderCalendar(){document.getElementById('monthName').textContent=month.toLocaleDateString('en-US',{month:'long',year:'numeric'});let first=new Date(month.getFullYear(),month.getMonth(),1),days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),s=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="muted" style="text-align:center">${x}</div>`).join('');for(let i=0;i<first.getDay();i++)s+='<div></div>';for(let d=1;d<=days;d++){let key=month.getFullYear()+'-'+String(month.getMonth()+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');s+=`<button class="date ${key===selectedDate?'sel':''}" onclick="selectedDate='${key}';render()">${d}${state.tasks[key]?' <span class="dot">•</span>':''}</button>`}document.getElementById('calendarGrid').innerHTML=s}
-function renderPersonal(){document.getElementById('habits').innerHTML=state.habits.map((h,i)=>`<div class="task"><input type="checkbox" ${state.dhikr[selectedDate+'habit'+i]?'checked':''} onchange="state.dhikr['${selectedDate+'habit'+i}']=this.checked;save()"><div class="taskbody"><b>${esc(h)}</b></div></div>`).join('')}
-function addHabit(){let n=document.getElementById('habitInput').value.trim();if(n){state.habits.push(n);document.getElementById('habitInput').value='';save()}}
-function toggleDark(){state.settings.dark=document.getElementById('darkToggle').checked;save()}function saveSettings(){state.settings.ramadan=document.getElementById('ramadanToggle').checked;state.settings.social=document.getElementById('socialLimit').value;save()}
-render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const SUBJECTS = [
+  {name:'Mathematics',emoji:'➗'},
+  {name:'Physics',emoji:'⚛️'},
+  {name:'Chemistry',emoji:'🧪'},
+  {name:'Biology',emoji:'🧬'}
+];
+const STORE='my-2027-life-planner-education-v1';
+let data=JSON.parse(localStorage.getItem(STORE)||'{}');
+let currentGrade=12,currentSubject='Mathematics';
+function save(){localStorage.setItem(STORE,JSON.stringify(data));}
+function key(){return currentGrade+'-'+currentSubject;}
+function ensure(){
+  let k=key();
+  if(!data[k]) data[k]={units:Array.from({length:7},(_,i)=>({name:'Unit '+(i+1),items:[
+    {name:'Lessons completed',done:false},
+    {name:'Exercises completed',done:false},
+    {name:'Unit revision',done:false},
+    {name:'Exam practice',done:false}
+  ]}))};
+  save();return data[k];
+}
+function hideAll(){['home','education','subjects','unitView','simple'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
+function goHome(){hideAll();document.getElementById('home').classList.remove('hidden');}
+function openEducation(){hideAll();document.getElementById('education').classList.remove('hidden');renderGrades();}
+function renderGrades(){
+  document.getElementById('grades').innerHTML=[9,10,11,12].map(g=>`<button class="grade" onclick="openGrade(${g})"><b>Grade ${g}</b><span class="muted">4 subjects · Open →</span></button>`).join('');
+}
+function openGrade(g){
+  currentGrade=g;hideAll();document.getElementById('subjects').classList.remove('hidden');
+  document.getElementById('gradeTitle').textContent='Grade '+g+' · Subjects';
+  document.getElementById('subjectList').innerHTML=SUBJECTS.map(s=>{
+    currentSubject=s.name;let d=ensure();let total=d.units.reduce((a,u)=>a+u.items.length,0);
+    let done=d.units.reduce((a,u)=>a+u.items.filter(x=>x.done).length,0);let pct=total?Math.round(done/total*100):0;
+    return `<div class="subject" onclick="openSubject('${s.name}')"><span class="emoji">${s.emoji}</span><h3>${s.name}</h3><p>${d.units.length} units · ${done}/${total} checklist items</p><div class="bar"><span style="width:${pct}%"></span></div><div class="progress-line"><span>Progress</span><b>${pct}%</b></div></div>`;
+  }).join('');
+}
+function openSubject(s){currentSubject=s;hideAll();document.getElementById('unitView').classList.remove('hidden');renderUnits();}
+function backToSubjects(){openGrade(currentGrade);}
+function renderUnits(){
+  let d=ensure();document.getElementById('subjectTitle').textContent=`Grade ${currentGrade} · ${currentSubject}`;
+  let total=d.units.reduce((a,u)=>a+u.items.length,0),done=d.units.reduce((a,u)=>a+u.items.filter(x=>x.done).length,0),pct=total?Math.round(done/total*100):0;
+  document.getElementById('subjectPercent').textContent=pct+'%';document.getElementById('subjectBar').style.width=pct+'%';
+  document.getElementById('units').innerHTML=d.units.map((u,i)=>{
+    let ud=u.items.filter(x=>x.done).length,up=u.items.length?Math.round(ud/u.items.length*100):0;
+    return `<div class="unit"><div class="unit-head"><div><strong>${escapeHtml(u.name)}</strong><small>${ud}/${u.items.length} completed · ${up}%</small></div><span class="pill">Unit ${i+1}</span></div><div class="unit-body"><div class="checks">${u.items.map((it,j)=>`<label class="check"><input type="checkbox" ${it.done?'checked':''} onchange="toggleItem(${i},${j},this.checked)"><span>${escapeHtml(it.name)}</span></label>`).join('')}</div><div class="actions"><button class="btn secondary" onclick="addItem(${i})">＋ Add checklist item</button><button class="btn secondary" onclick="renameUnit(${i})">Rename</button><button class="btn danger" onclick="removeUnit(${i})">Remove unit</button></div></div></div>`;
+  }).join('');
+}
+function toggleItem(i,j,v){ensure().units[i].items[j].done=v;save();renderUnits();}
+function addUnit(){let d=ensure();d.units.push({name:'Unit '+(d.units.length+1),items:[{name:'Lessons completed',done:false},{name:'Exercises completed',done:false},{name:'Unit revision',done:false},{name:'Exam practice',done:false}]});save();renderUnits();}
+function removeUnit(i){if(!confirm('Remove this unit and its checklist?'))return;ensure().units.splice(i,1);save();renderUnits();}
+function addItem(i){let name=prompt('Enter a checklist item:','New lesson');if(!name||!name.trim())return;ensure().units[i].items.push({name:name.trim(),done:false});save();renderUnits();}
+function renameUnit(i){let u=ensure().units[i],name=prompt('Unit name:',u.name);if(name&&name.trim()){u.name=name.trim();save();renderUnits();}}
+function renameSubject(){let name=prompt('Subject display name:',currentSubject);if(name&&name.trim()){currentSubject=name.trim();let d=ensure();save();renderUnits();}}
+function showSimple(title,emoji,desc){hideAll();document.getElementById('simple').classList.remove('hidden');document.getElementById('simpleTitle').textContent=emoji+' '+title;document.getElementById('simpleText').textContent=desc;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+renderGrades();
+</script>
+</body>
+</html>
