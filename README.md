@@ -1,54 +1,61 @@
-# 🌙 My 2027 Life Planner
+# My 2027 Life Planner 🌱
 
-A personal planner for education, Quran, worship and personal development.
+A personal planner designed to help organise education,
+Qur'an, worship, personal habits and daily activities.
 
-## 📚 Education
+## Main Features
 
+### 🎓 Education
 - Grade 9
 - Grade 10
 - Grade 11
 - Grade 12
-- Daily study tasks
-- Weekly study timetable
-- Monthly planning
+- Mathematics
+- Physics
+- Chemistry
+- Biology
+- Unit checklists
+- Automatic progress tracking
 
-## 📖 Quran
+### 📖 Qur'an
+- Reading target
+- Memorisation
+- Revision
 
-- Quran reading tracker
-- Three Juz reading target
-- Memorization tracker
-- Revision tracker
-
-## 🕌 Worship
-
+### 🕌 Worship
 - Five daily prayers
-- Morning adhkar
-- Evening adhkar
-- Daily dhikr
+- Morning Adhkar
+- Evening Adhkar
+- After-prayer Dhikr
 
-## 🎯 Personal Development
-
+### 🎯 Personal
 - Daily habits
-- Social media control
 - Personal goals
-- Progress tracking
 
-## 📅 Planning
+### 🗓 Study Plan
+- Daily study tasks
+- Completion checkboxes
 
-- Daily view
-- Weekly view
+### 📅 Calendar
 - Monthly calendar
-- January and February 2027
 
-## ⚙️ Features
+### 📊 Progress
+- Education progress
+- Qur'an progress
+- Worship progress
+- Personal progress
 
-- Automatic progress saving
-- Mobile-friendly design
-- Light and dark themes
-- Installable PWA
-- Simple daily checkboxes
+### ⚙️ Settings
+- Dark mode
+- Ramadan mode
 
-## Built for personal growth
+## Installation
 
-Study consistently, strengthen your faith,
-and make every day meaningful.
+1. Open the website in Chrome.
+2. Open the browser menu.
+3. Select Install app or Add to Home screen.
+
+## Data Storage
+
+Planner progress is saved locally in the browser.
+It does not automatically synchronise between devices.
